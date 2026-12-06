@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OggySMP Store</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+Devanagari:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:#fff;font-family:"Press Start 2P","Courier New",monospace;background:linear-gradient(#03100f,#0a2c29 60%,#0f4a44) fixed;overflow-x:hidden}
+.stars{position:fixed;top:0;left:0;width:4px;height:4px;background:#fff;pointer-events:none;box-shadow:40px 60px #fff,120px 20px #cde,200px 110px #fff,280px 50px #fff,340px 130px #cde,90px 160px #fff,250px 190px #fff,60px 240px #cde,310px 260px #fff,170px 300px #fff,20px 340px #fff,370px 20px #fff,150px 420px #cde,330px 400px #fff;animation:tw 3s steps(2) infinite}
+@keyframes tw{50%{opacity:.45}}
+.moon,.sun{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none}.moon{background:#f4f1d0;box-shadow:inset -8px -8px #c9c6a0}.sun{background:#ffd84a;box-shadow:inset -8px -8px #e0a800,0 0 30px #ffd84a}
+.cloud{position:fixed;top:150px;left:-120px;width:24px;height:24px;background:#ffffff1c;pointer-events:none;box-shadow:24px 0 #ffffff1c,48px 0 #ffffff1c,72px 0 #ffffff1c,24px -24px #ffffff1c,48px -24px #ffffff1c;animation:drift 70s linear infinite}
+@keyframes drift{to{transform:translateX(130vw)}}
+.wrap{position:relative;max-width:480px;margin:0 auto;padding:16px 14px 30px}
+.mcb{font:inherit;font-size:10px;color:#fff;text-shadow:2px 2px #5a1a0e;background:#ff6b4a;border:2px solid #000;box-shadow:inset 3px 3px #ffab94,inset -3px -3px #a8321d;cursor:pointer;padding:12px 14px;text-decoration:none;display:inline-block;line-height:1.3}
+.mcb:active{background:#ffb703;box-shadow:inset 3px 3px #ffe08a,inset -3px -3px #b36b00}
+.g{background:#4a9b2f;box-shadow:inset 3px 3px #86d768,inset -3px -3px #26591a}
+.g:active{background:#3a7d23;box-shadow:inset 3px 3px #66b84a,inset -3px -3px #1b4411}
+.rd{background:#c8202f;box-shadow:inset 3px 3px #ff7a84,inset -3px -3px #6e0d16}
+.dcb{background:#5865f2;box-shadow:inset 3px 3px #98a2ff,inset -3px -3px #2e378f}
+.toprow{display:flex;justify-content:space-between;align-items:center}
+.burger{display:flex;flex-direction:column;gap:5px;padding:11px 10px;width:46px}
+.burger i{display:block;height:3px;background:#fff;box-shadow:2px 2px #333}
+.st{display:flex;align-items:center;gap:9px;background:#000a;border:2px solid #000;box-shadow:0 0 0 2px #444;padding:10px 12px;font-size:10px;color:#55ff55;text-shadow:2px 2px #153}
+.dot{width:10px;height:10px;background:#55ff55;box-shadow:0 0 0 2px #1b6e1b;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.35}}
+.lg{position:relative;text-align:center;margin:30px 0 8px}
+.logo{font-size:32px;color:#fff3d6;text-shadow:3px 3px 0 #ff6b4a,6px 6px 0 #7a1f12}
+.sp{position:absolute;right:0;bottom:-16px;color:#ff5;font-size:10px;text-shadow:2px 2px #550;transform:rotate(-16deg);animation:pu .6s ease-in-out infinite alternate;white-space:nowrap}
+@keyframes pu{to{transform:rotate(-16deg) scale(1.12)}}
+.hp{display:flex;justify-content:center;gap:2px;margin:30px 0 16px}
+.hp svg{width:24px;height:24px;animation:bob 1s steps(2) infinite}
+.hp svg:nth-child(2n){animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.srv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#000b;border:2px solid #2dd4bf;box-shadow:0 0 0 2px #000;padding:10px;color:#fff;font:inherit;cursor:pointer}
+.srv:active{border-color:#fff}
+.si{flex:none;width:54px;height:54px;background:#0c2a27;border:2px solid #000;display:grid;place-items:center}
+.si svg{width:34px;height:34px}
+.sn{flex:1;min-width:0}
+.sn b{display:block;font-size:13px;font-weight:400;margin-bottom:7px}
+.sn span{display:block;font-size:8px;color:#aaa;line-height:1.6}
+.sn em{font-style:normal;color:#ffaa00}
+.bars{display:flex;align-items:flex-end;gap:2px;height:22px}
+.bars i{width:5px;background:#55ff55;box-shadow:inset -2px -2px #1a8a1a}
+.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:13px}.bars i:nth-child(4){height:17px}.bars i:nth-child(5){height:22px}
+.tiles{display:grid;gap:16px;margin-top:24px}
+.tile{display:flex;align-items:center;gap:18px;height:104px;padding:0 18px;width:100%;border:4px solid;border-color:#ffffff66 #00000099 #00000099 #ffffff66;box-shadow:0 0 0 3px #000;background:conic-gradient(rgba(0,0,0,.14) 25%,transparent 0 50%,rgba(0,0,0,.14) 0 75%,transparent 0) 0 0/20px 20px,var(--b);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.tile:active{transform:translateY(2px)}
+.tile svg{width:62px;height:62px;flex:none;filter:drop-shadow(3px 3px 0 #0006)}
+.tile b{display:block;font-size:19px;font-weight:400;text-shadow:3px 3px #0008;margin-bottom:9px}
+.tile small{font-size:8px;color:#ffffffd0;text-shadow:2px 2px #0006}
+.bar{display:flex;align-items:center;gap:12px;margin:22px 0 20px}
+h2{margin:0;font-size:12px;font-weight:400;line-height:1.5;text-shadow:2px 2px #000}
+.item{display:flex;gap:10px;align-items:flex-start;margin-bottom:18px}
+.slot{flex:none;width:68px;height:68px;background:#6f9c94;border:3px solid;border-color:#123a35 #d5f5ef #d5f5ef #123a35;box-shadow:0 0 0 3px #000;display:grid;place-items:center}
+.slot svg{width:44px;height:44px;filter:drop-shadow(3px 3px 0 #0005)}
+.tip{flex:1;min-width:0;background:#04201df2;border:3px solid #2dd4bf;box-shadow:0 0 0 2px #04201d,0 0 0 4px #000;padding:12px;margin-left:4px}
+.nm{font-size:12px;line-height:1.5;color:var(--c);text-shadow:2px 2px #0007;margin-bottom:8px}
+.lore{font-size:9px;color:#aaa;line-height:1.8}
+.lore span{color:#ffaa00;font-size:14px}
+.lore.q{color:#55ffff}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns .mcb{font-size:9px;padding:10px 12px}
+footer{position:relative;margin-top:38px;border:3px solid #000;box-shadow:0 0 0 3px #000;background:conic-gradient(#0003 25%,transparent 0 50%,#0003 0 75%,transparent 0) 0 0/24px 24px,#6b4423;padding:36px 18px 20px}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:conic-gradient(#0003 25%,transparent 0 50%,#0003 0 75%,transparent 0) 0 0/16px 16px,#4caf2a;border-bottom:4px solid #2e7d1a}
+footer h4{margin:0 0 10px;font-size:11px;font-weight:400;text-shadow:2px 2px #0007}
+footer p{margin:0 0 16px;font-size:8px;line-height:1.9;color:#ead7bd;text-shadow:2px 2px #0006}
+.copy{font-size:7px;line-height:1.9;color:#c9b08c;margin-top:20px}
+.own{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;font-size:8px;line-height:1.6;color:#00e5ff;text-shadow:2px 2px #000a}
+.hb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;background:#000a;border:3px solid #000;padding:3px;box-shadow:0 0 0 2px #555}
+.hs{width:54px;height:54px;padding:0;background:#3b3b3b99;border:3px solid;border-color:#222 #777 #777 #222;display:grid;place-items:center;cursor:pointer}
+.hs svg{width:30px;height:30px}
+.hs.on{outline:4px solid #fff;outline-offset:-4px;background:#ffffff30}
+.menu{position:fixed;inset:0;z-index:50;background:#000a;visibility:hidden;opacity:0;transition:.2s}
+.menu.on{visibility:visible;opacity:1}
+.mp{position:absolute;top:0;left:0;bottom:0;width:80%;max-width:320px;background:conic-gradient(#0002 25%,transparent 0 50%,#0002 0 75%,transparent 0) 0 0/16px 16px,#6f9c94;border-right:4px solid #000;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 16px;transform:translateX(-100%);transition:transform .25s}
+.menu.on .mp{transform:none}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:14px;text-shadow:2px 2px #333}
+.mp .mcb{display:block;width:100%;text-align:center;margin-bottom:12px;padding:15px 10px}
+.mp .mh .mcb{width:auto;margin:0;padding:10px 14px}
+.m1{background:#1aa3b8;box-shadow:inset 3px 3px #6fe3f2,inset -3px -3px #0d5967}
+.m2{background:#c8284a;box-shadow:inset 3px 3px #ff8aa3,inset -3px -3px #701528}
+.m3{background:#14b8a6;box-shadow:inset 3px 3px #6ff0de,inset -3px -3px #0b6b60}
+.m4{background:#d39a12;box-shadow:inset 3px 3px #ffd966,inset -3px -3px #7a540a}
+.ach{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);z-index:60;display:flex;gap:12px;align-items:center;background:#1a1a1a;border:3px solid;border-color:#6a6a6a #2a2a2a #2a2a2a #6a6a6a;box-shadow:0 0 0 3px #000;padding:10px 18px 10px 10px;transition:transform .5s;width:max-content;max-width:92vw}
+.ach.on{transform:translate(-50%,0)}
+.ai{width:48px;height:48px;flex:none;background:#6f9c94;border:3px solid;border-color:#123a35 #d5f5ef #d5f5ef #123a35;display:grid;place-items:center}
+.ai svg{width:30px;height:30px}
+.ach b{display:block;font-size:9px;font-weight:400;color:#ff5;margin-bottom:8px;text-shadow:2px 2px #550}
+.ach span{display:block;font-size:10px;color:#fff;text-shadow:2px 2px #333}
+.cw{position:relative;margin-top:22px}
+.cw .tile{position:relative;z-index:1}
+.cr{position:absolute;right:28px;top:-38px;width:40px;height:40px;animation:peek 6s steps(8) infinite}
+.cr svg{width:100%;height:100%}
+@keyframes peek{0%,35%{transform:translateY(42px)}45%,70%{transform:translateY(0)}80%,100%{transform:translateY(42px)}}
+.xp{position:fixed;width:8px;height:8px;margin:-4px 0 0 -4px;background:#9dff3a;box-shadow:0 0 0 2px #3f9a2a,0 0 8px #9dff3a;z-index:70;pointer-events:none;transition:transform .65s cubic-bezier(.2,.8,.4,1),opacity .65s}
+.xpb{position:fixed;top:0;left:0;right:0;height:8px;background:#000a;z-index:45;border-bottom:2px solid #000}
+.xpb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#7cff3a 0 14px,#4ec21f 14px 16px)}
+.hint{font-size:8px;color:#ffe45c;text-shadow:2px 2px #550;margin:-6px 0 16px;line-height:1.6}
+.slot[data-open]{cursor:pointer}
+.hp svg{cursor:pointer}
+.hp svg.lost{--c:#3a3a4a;animation:none;opacity:.6}
+.co{position:fixed;inset:0;z-index:80;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.co.on{display:flex}
+.cs{position:relative;width:168px;height:126px}
+.cs svg{width:168px;height:auto;display:block}
+.lid{position:absolute;left:0;top:0;z-index:3;transform-origin:0 100%;transition:transform .5s steps(6)}
+.bs{position:absolute;left:0;top:56px;z-index:2}
+.cs.open .lid{transform:rotate(-38deg) translateY(-6px)}
+.rw{position:absolute;left:50%;top:40px;width:64px;height:64px;margin-left:-32px;z-index:1;opacity:0;perspective:300px}
+.rw svg{width:64px;height:64px;filter:drop-shadow(0 0 12px var(--c));animation:spin 1.2s linear infinite}
+.cs.open .rw{opacity:1;animation:rise .9s steps(8) forwards}
+@keyframes rise{to{transform:translateY(-130px)}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.ct{font-size:12px;color:#ffe45c;text-shadow:3px 3px #000;text-align:center;line-height:1.7;min-height:22px;margin-top:20px}
+.st.off{color:#f55;text-shadow:2px 2px #411}.st.off .dot{background:#f55;box-shadow:0 0 0 2px #6e1b1b}
+.sn .pl{color:#55ffff;margin-top:4px}
+.pk{margin:10px 0 0;padding:10px;list-style:none;background:#0008;border:2px solid #2dd4bf;font-size:8px;line-height:1.9;color:#ddd}
+.pk li:before{content:"\2714 ";color:#55ff55}.pk li.nw{color:#ffd24a}.pk li.nw:before{color:#ffd24a}
+.sale{margin-top:14px;text-align:center;background:repeating-linear-gradient(45deg,#c8202f 0 14px,#a31826 14px 28px);border:3px solid #000;box-shadow:0 0 0 2px #ff7a84;padding:12px}
+.sale b{display:block;font-size:12px;font-weight:400;text-shadow:2px 2px #000;margin-bottom:8px}.sale span{font-size:8px;color:#ffe45c;text-shadow:2px 2px #000}
+.sale em{display:block;font-style:normal;font-size:14px;color:#fff;text-shadow:2px 2px #000;margin-top:8px}
+.sale{background:#062421;box-shadow:0 0 0 2px #ffb703,0 0 22px #ffb70366}
+.bh{display:flex;align-items:center;gap:12px}.bh b{flex:1;margin:0;text-align:left;font-size:10px;line-height:1.7;color:#e9d5ff}.bi{width:48px;height:36px;flex:none}.bi svg{width:100%;height:100%;filter:drop-shadow(0 0 6px #ffb703)}
+.bbar{position:relative;height:16px;background:#000;border:3px solid #000;box-shadow:0 0 0 2px #555;margin:12px 0 12px}
+.bbar i{display:block;height:100%;width:100%;background:#ffb703;box-shadow:inset 0 3px #ffe08a,inset 0 -3px #b36b00;transition:width 1s linear}
+.bbar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#000 calc(10% - 2px) 10%)}
+.cin{display:flex;gap:8px;margin-top:12px}.cin input{flex:1;min-width:0;font:inherit;font-size:10px;padding:10px;background:#000;color:#fff;border:3px solid;border-color:#123a35 #d5f5ef #d5f5ef #123a35;outline:0;text-transform:uppercase}.sale .cin .mcb{margin:0;font-size:10px;padding:10px 12px}.sale small{display:block;margin-top:10px;font-size:7px;color:#ffe45c;text-shadow:2px 2px #000;line-height:1.7}
+.cs.open{filter:drop-shadow(0 0 22px var(--c))}
+.mp{overflow-y:auto}
+body,body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)' shape-rendering='crispEdges'%3E%3Crect x='13' y='1' width='6' height='20' fill='%23000'/%3E%3Crect x='14' y='2' width='4' height='18' fill='%23dfe9f5'/%3E%3Crect x='8' y='20' width='16' height='4' fill='%23000'/%3E%3Crect x='9' y='21' width='14' height='2' fill='%23d39a12'/%3E%3Crect x='14' y='24' width='4' height='6' fill='%23744'/%3E%3C/g%3E%3C/svg%3E") 6 6,auto!important}
+@media(pointer:coarse){body,body *{cursor:auto!important}}
+.mini{display:flex;flex-wrap:wrap;gap:10px}.mini .mcb{flex:1 1 40%;text-align:center;font-size:9px}
+.sign{background:#a07038;border:4px solid #5a3c1a;box-shadow:0 0 0 3px #000;padding:14px;margin-bottom:18px}
+.sign:nth-child(odd){transform:rotate(-1deg)}.sign:nth-child(even){transform:rotate(1deg)}
+.sign p{margin:0;font-size:9px;line-height:1.9;color:#1a1005}.sign small{display:block;margin-top:10px;font-size:8px;color:#4a2f10}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs .mcb{flex:1;font-size:9px;text-align:center}.tabs .on{outline:3px solid #fff;outline-offset:-3px}
+.row{display:flex;align-items:center;gap:10px;background:#000b;border:2px solid #555;padding:12px 10px;margin-bottom:8px;font-size:10px}
+.row i{font-style:normal;width:28px;text-align:center}.row span{flex:1;min-width:0}.row b{font-weight:400;color:#55ffff}
+.stp{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.stp i{flex:none;width:34px;height:34px;display:grid;place-items:center;background:#4a9b2f;border:3px solid #000;box-shadow:inset 3px 3px #86d768,inset -3px -3px #26591a;font-style:normal;font-size:12px}
+.stp div{font-size:9px;line-height:1.9;padding-top:2px}.stp b{color:#ffe45c;font-weight:400}
+.fq{background:#04201df2;border:3px solid #2dd4bf;margin-bottom:10px;padding:12px;font-size:9px;line-height:1.8}
+.fq summary{color:#ffe45c}.fq p{margin:10px 0 0;color:#ccc}
+.vg{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.vh{width:46px;height:46px;flex:none;pointer-events:auto;background:#5b3a1e;border:3px solid #000;padding:3px;box-shadow:inset 2px 2px #8a5a2e}.vh svg{width:100%;height:100%}
+.vb{max-width:190px;background:#fff;color:#111;border:3px solid #000;padding:8px 10px;font-size:8px;line-height:1.7;opacity:0;transform:translateY(6px);transition:.25s;box-shadow:3px 3px #0006}.vb.on{opacity:1;transform:none}
+.yt{position:relative;aspect-ratio:16/9;background:#000;border:3px solid #000;box-shadow:0 0 0 3px #555;overflow:hidden}
+.yt img,.yt iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}.yt span{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;text-shadow:3px 3px #000}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr{aspect-ratio:4/3;background:#2a2a2a;border:4px solid #6b4423;box-shadow:0 0 0 3px #000,inset 0 0 0 3px #3a2410;display:grid;place-items:center;font-size:8px;line-height:1.7;color:#888;text-align:center;overflow:hidden}
+.fr a{display:block;width:100%;height:100%}.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.rl{font-size:32px;line-height:1;text-shadow:3px 3px #000,-2px -2px #000,2px -2px #000,-2px 2px #000}.rl.s{font-size:22px}
+.rl.rb{background:linear-gradient(90deg,#ff3b3b,#ff9a1f,#ffe033,#4ade80,#38bdf8,#ffb703,#ff3b3b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 #000);animation:rbm 3s linear infinite}
+@keyframes rbm{to{background-position:200% 0}}
+.wrap{padding-bottom:84px}
+.ca{position:fixed;inset:0;z-index:85;background:#000c;display:none;align-items:flex-end;justify-content:center}.ca.on{display:flex}
+.cp{width:100%;max-width:480px;max-height:80vh;overflow-y:auto;background:conic-gradient(#0002 25%,transparent 0 50%,#0002 0 75%,transparent 0) 0 0/16px 16px,#6f9c94;border:4px solid #000;border-bottom:0;padding:16px}
+.ci{display:flex;align-items:center;gap:10px;background:#000a;border:2px solid #000;padding:10px;margin-bottom:8px;font-size:9px;line-height:1.7}.ci span{flex:1;min-width:0}.ci em{font-style:normal;color:#ffaa00}.ci .mcb{font-size:9px;padding:8px 10px}
+.ctot{font-size:11px;color:#ffe45c;text-shadow:2px 2px #000;margin-top:12px;text-align:right;line-height:1.7}
+.qrb{display:inline-block;margin-top:10px;background:#fff;padding:8px;border:3px solid #000;box-shadow:0 0 0 2px #555}.qrb img,.qrb canvas{display:block;width:140px;height:140px}.qrb canvas{display:none!important}
+.hide{display:none}
+
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:#c6c6c6;border:4px solid #000;box-shadow:inset 4px 4px #fff,inset -4px -4px #555}
+.is{position:relative;aspect-ratio:1;background:#6f9c94;border:3px solid;border-color:#123a35 #d5f5ef #d5f5ef #123a35;display:grid;place-items:center;cursor:pointer;padding:0;font:inherit;color:#fff}
+.is.on{outline:4px solid #fff;outline-offset:-4px;background:#a8a8a8}
+.is svg{width:58%;height:58%;filter:drop-shadow(3px 3px 0 #0005)}
+.is .rl{font-size:26px}.is .rl.s{font-size:18px}
+.is small{position:absolute;right:3px;bottom:3px;font-size:7px;color:#fff;text-shadow:1px 1px #000,-1px -1px #000}
+.det{margin:14px 0 0!important}.gr{position:fixed;left:0;right:0;bottom:0;height:calc(16px + env(safe-area-inset-bottom,0px));z-index:28;pointer-events:none;border-top:4px solid #000}.gr:after{content:"";position:absolute;left:0;right:0}body.th-over .gr{background:conic-gradient(#0003 25%,transparent 0 50%,#0003 0 75%,transparent 0) 0 0/16px 16px,#4caf2a;border-top-color:#2e7d1a}body.th-over .gr:after{left:18px;right:auto;top:-12px;width:4px;height:4px;background:#ff5a5a;box-shadow:70px 2px #ffe45c,140px 0 #fff,215px 2px #ff5a5a,290px 0 #ffe45c,350px 2px #fff}body.th-nether .gr{background:conic-gradient(#0004 25%,transparent 0 50%,#0004 0 75%,transparent 0) 0 0/16px 16px,#5a1414;border-top-color:#ff6a00;box-shadow:0 -10px 34px #ff450099}body.th-nether .gr:after{top:-8px;height:4px;background:repeating-linear-gradient(90deg,#ffb703 0 12px,#ff4500 12px 24px);animation:lv 1s steps(2) infinite}@keyframes lv{to{background-position:24px 0}}body.th-end .gr{background:conic-gradient(#0002 25%,transparent 0 50%,#0002 0 75%,transparent 0) 0 0/16px 16px,#d9d68f;border-top-color:#b79bff;box-shadow:0 -8px 30px #a855f7aa}body.th-snow .gr{background:conic-gradient(#0000000d 25%,transparent 0 50%,#0000000d 0 75%,transparent 0) 0 0/16px 16px,#f4fbff;border-top-color:#cdeefc}body.th-snow .gr:after{top:-16px;height:10px;background:radial-gradient(circle at 11px 10px,#f4fbff 9px,transparent 10px) 0 0/22px 10px}body.th-snow:before{content:"";position:fixed;left:0;right:0;top:0;height:34vh;pointer-events:none;z-index:0;background:linear-gradient(180deg,#4ade8066,#38bdf833 45%,transparent);animation:au 6s ease-in-out infinite alternate}@keyframes au{to{opacity:.35;transform:translateX(18px) skewX(-6deg)}}body.th-nether .logo{text-shadow:3px 3px 0 #ff6a00,6px 6px 0 #6b0f00,0 0 22px #ff4500}body.th-end .logo{text-shadow:3px 3px 0 #a855f7,6px 6px 0 #2e1065,0 0 22px #c084fc}body.th-snow .logo{text-shadow:3px 3px 0 #38bdf8,6px 6px 0 #0c4a6e,0 0 22px #bae6fd}body.th-nether .mcb:not(.g):not(.rd):not(.dcb):not(.m1):not(.m2):not(.m3):not(.m4){background:#d9480f;box-shadow:inset 3px 3px #ff9a5c,inset -3px -3px #7a2200}body.th-end .mcb:not(.g):not(.rd):not(.dcb):not(.m1):not(.m2):not(.m3):not(.m4){background:#7c3aed;box-shadow:inset 3px 3px #b79bff,inset -3px -3px #3b1d8f;text-shadow:2px 2px #1e0f4a}body.th-snow .mcb:not(.g):not(.rd):not(.dcb):not(.m1):not(.m2):not(.m3):not(.m4){background:#2a9fd6;box-shadow:inset 3px 3px #8fd8f5,inset -3px -3px #14607f;text-shadow:2px 2px #0b3a50}body.th-nether .tile{filter:hue-rotate(-18deg) saturate(1.25)}body.th-end .tile{filter:hue-rotate(235deg) saturate(.9)}body.th-snow .tile{filter:hue-rotate(150deg) saturate(.8) brightness(1.1)}.crt{position:fixed;left:-80px;z-index:27;pointer-events:none;width:52px;animation:fly 26s linear forwards}.crt svg{width:100%;height:auto;display:block;animation:bobb 2s steps(4) infinite}@keyframes fly{to{transform:translateX(calc(100vw + 160px))}}@keyframes bobb{50%{transform:translateY(10px)}}.eye{position:fixed;width:8px;height:8px;background:#e879f9;box-shadow:16px 0 #e879f9,0 0 10px #e879f9,16px 0 10px #e879f9;z-index:27;pointer-events:none;animation:eyb 2.6s steps(6) forwards}@keyframes eyb{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}.cmp{overflow-x:auto;border:3px solid #000;box-shadow:0 0 0 2px #555;background:#04201df2;margin-bottom:14px}.cmp table{border-collapse:collapse;min-width:100%;font-size:8px;line-height:1.6}.cmp th,.cmp td{padding:8px 7px;border:1px solid #1d4a45;text-align:center;white-space:nowrap}.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;z-index:1;background:#062421;text-align:left;color:#ffe45c}.cmp .no{color:#667}.cmp .yes{color:#55ff55}.cmp th small{display:block;color:#ffaa00;font-size:8px;margin-top:4px}body.hi .cmp table{font-size:11px}.pay .stp{margin-bottom:14px}.unin{text-transform:none!important}.unb{margin-bottom:14px}.unb .cin{margin-top:0}.unm{display:block;margin-top:8px;font-size:8px;line-height:1.8;color:#ffe45c;text-shadow:2px 2px #000}.unm em{font-style:normal;color:#55ff55}body.hi .unm{font-size:12px}.is:active svg{transform:scale(.9)}.is.on svg{animation:bob 1s steps(2) infinite}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pkc{display:flex;align-items:center;gap:6px;background:#0008;border:2px solid #2dd4bf;padding:5px;font-size:7px;line-height:1.6;color:#ddd}
+.pkc.nw{border-color:#ffd24a;color:#ffd24a}
+.pi{width:22px;height:22px;flex:none}.pi svg{width:100%;height:100%}
+.wal{display:flex;justify-content:center;align-items:center;gap:8px;margin:-6px 0 16px;font-size:9px;color:#ffe45c;text-shadow:2px 2px #000}
+.wal .wi{width:18px;height:18px;--c:#ff2d44}.wal .wi svg{width:100%;height:100%}.wal b{font-weight:400;color:#fff}
+.wal.pop{animation:wp .3s steps(3)}@keyframes wp{50%{transform:scale(1.2)}}
+.dw,.tk{display:flex;align-items:center;gap:10px;margin-top:14px;background:#000b;border:2px solid #2dd4bf;box-shadow:0 0 0 2px #000;padding:10px;font-size:8px;line-height:1.7;overflow:hidden}
+.dw.hide,.tk.hide{display:none}
+.dw .di{width:34px;height:34px;flex:none;background:#5865f2;border:2px solid #000;display:grid;place-items:center;font-size:12px}
+.dw .dt{flex:1;min-width:0}.dw .dt b{font-weight:400;color:#55ff55}.dw .dt em{font-style:normal;color:#aaa}
+.dw .da{display:flex;gap:3px;margin-top:6px}.dw .da img{width:20px;height:20px;border:2px solid #000;image-rendering:pixelated}
+.tk .ti{width:28px;height:28px;flex:none}.tk .ti svg{width:100%;height:100%}
+#tkt b{font-weight:400;color:#55ffff}#tkt em{font-style:normal;color:#ffaa00}
+#tkt.in{animation:tkin .5s steps(5)}@keyframes tkin{from{transform:translateX(30px);opacity:0}}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gc{--c:#d39a12;aspect-ratio:.9;background:#3a2410;border:4px solid #000;box-shadow:inset 3px 3px #6b4423;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;color:#fff;cursor:pointer;padding:6px}
+.gc svg{width:70%;height:auto}.gc b{font-weight:400;font-size:10px;text-shadow:2px 2px #000}
+.gc.rv{cursor:default;opacity:.55}.gc.ch{opacity:1;outline:4px solid #fff;outline-offset:-4px}
+.gm{min-height:30px;margin-top:14px;font-size:10px;line-height:1.7;text-align:center;color:#ffe45c;text-shadow:2px 2px #000}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.ev,.rv{background:#04201df2;border:3px solid #2dd4bf;box-shadow:0 0 0 2px #000;margin-bottom:12px;padding:12px;font-size:9px;line-height:1.9}
+.ev b,.rv b{display:block;font-size:11px;font-weight:400;color:#ffb703;margin-bottom:6px;text-shadow:2px 2px #000}
+.ev em{font-style:normal;color:#55ff55;display:block;margin-top:6px}
+.ev span,.rv span{color:#ddd}.rv i{font-style:normal;color:#ffb703;letter-spacing:2px}.rv small{display:block;margin-top:6px;color:#8fe9dc;font-size:8px}
+.boss{margin-top:14px;background:#1a0509;border:3px solid #000;box-shadow:0 0 0 2px #ff3b4f,0 0 22px #ff3b4f66;padding:12px;font-size:9px;line-height:1.9}.boss .bh b{color:#ff9aa5;text-shadow:2px 2px #000}.boss .bi svg{filter:drop-shadow(0 0 6px #ff3b4f)}.boss .bbar i{background:#ff3b4f;box-shadow:inset 0 3px #ff9aa5,inset 0 -3px #9b1020}.boss span{display:block;color:#ffe45c;text-shadow:2px 2px #000}.boss em{font-style:normal;color:#fff}body.hi .boss{font-size:12px}
+.tour{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;max-width:460px;margin:0 auto;background:#04201df2;border:3px solid #ffb703;box-shadow:0 0 0 2px #000;padding:12px;font-size:9px;line-height:1.8}
+.tt{display:flex;gap:10px;align-items:center}.tv{width:40px;height:40px;flex:none;background:#5b3a1e;border:3px solid #000;padding:2px}.tv svg{width:100%;height:100%}.tt b{display:block;font-weight:400;color:#ffb703;font-size:10px}.tt span{color:#8fe9dc;font-size:8px}
+.tour p{margin:10px 0;color:#fff}.tb{display:flex;justify-content:space-between;gap:10px}
+.tg{outline:4px solid #ffb703;outline-offset:4px;animation:tgp .8s steps(2) infinite}@keyframes tgp{50%{outline-color:#fff}}
+body.touring .vg{display:none}body.hi .tour{font-size:12px}body.hi .tt span{font-size:11px}
+.fest{margin:12px 0 0;text-align:center;font-size:9px;line-height:1.8;padding:9px;border:3px solid #000;box-shadow:0 0 0 2px var(--fc,#ffb703);background:#000a;color:#fff;text-shadow:2px 2px #000}
+.lights{position:fixed;top:0;left:0;right:0;height:16px;z-index:40;pointer-events:none;display:flex;justify-content:space-around;padding-top:env(safe-area-inset-top,0px)}.lights.hide{display:none}.lights i{width:8px;height:8px;margin-top:4px;animation:lt 1s steps(2) infinite}.lights i:nth-child(odd){animation-delay:.5s}@keyframes lt{50%{opacity:.3}}
+.dtip{position:relative;margin:10px 0 0;padding:10px 40px 10px 10px;background:#04201df2;border:3px solid #2dd4bf;box-shadow:0 0 0 2px #000;font-size:8px;line-height:1.8}.dtip b{display:block;font-weight:400;color:#ffb703;margin-bottom:4px}.dtip .mcb{position:absolute;right:6px;top:6px;padding:4px 7px;font-size:9px}
+.pet{position:fixed;left:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:34px;height:34px;z-index:29;cursor:pointer}.pet .pi svg{width:34px;height:34px;display:block}.pet.w .pi svg{animation:pw .3s steps(2) infinite}@keyframes pw{50%{transform:translateY(-3px)}}.pet.j .pi svg{animation:pj .35s steps(4)}@keyframes pj{50%{transform:translateY(-14px)}}
+.pet span{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);white-space:nowrap;font-size:8px;color:#55ff55;text-shadow:2px 2px #000;pointer-events:none}
+body.hi .fest,body.hi .dtip{font-size:12px}
+.emp{padding:18px 12px;text-align:center;font-size:9px;line-height:2;background:#0008;border:3px dashed #2dd4bf}
+body.hi,body.hi button,body.hi input{font-family:"Noto Sans Devanagari","Mangal","Nirmala UI",sans-serif;font-weight:600}
+body.hi .mcb{font-size:12px}body.hi .logo{font-family:"Press Start 2P",monospace}body.hi .tile b{font-size:21px}body.hi .tile small,body.hi .sn span,body.hi footer p,body.hi .ev,body.hi .rv,body.hi .fq,body.hi .emp{font-size:12px;line-height:1.7}body.hi h2{font-size:15px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="xpb"><i id="xpi"></i></div>
+<div id="stw"><div class="stars"></div></div><div class="moon" id="moon"></div><div class="sun" id="sun"></div><canvas id="rn" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas><canvas id="pt" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas><div class="cloud"></div><div class="gr" id="gr"></div>
+<div class="menu" id="menu"><div class="mp">
+  <div class="mh">MENU<button class="mcb" id="mx" type="button" aria-label="Close">X</button></div>
+  <button class="mcb m1" data-go="home" type="button">HOME</button>
+  <button class="mcb m2" data-go="ranks" type="button">RANKS</button>
+  <button class="mcb m3" data-go="crates" type="button">CRATES</button>
+  <button class="mcb m4" data-go="coins" type="button">COINS</button>
+  <button class="mcb m2" data-go="events" type="button">EVENTS</button>
+  <button class="mcb m4" data-go="reviews" type="button">REVIEWS</button>
+  <button class="mcb m1" data-go="join" type="button">HOW TO JOIN</button>
+  <button class="mcb m4" data-go="pay" type="button">PAYMENT GUIDE</button>
+  <button class="mcb m3" id="tourb" type="button">VILLAGER TOUR</button>
+  <button class="mcb" id="mt" type="button">SOUND: ON</button>
+  <button class="mcb" id="th" type="button">THEME: OVERWORLD</button>
+  <button class="mcb" id="petb" type="button">PET: ON</button>
+  <button class="mcb" id="radb" type="button">RADIO: OFF</button>
+  <button class="mcb" id="festb" type="button">FESTIVE: ON</button>
+  <button class="mcb g" data-go="ip" type="button">COPY SERVER IP</button>
+  <a class="mcb dcb" href="https://discord.gg/Ctq4JbSzek" target="_blank" rel="noopener">JOIN DISCORD</a>
+</div></div>
+
+<div class="co" id="co"><div class="cs" id="cs"></div><div class="ct" id="ct"></div><div style="display:flex;gap:12px"><button class="mcb g" id="cob" type="button">OPEN</button><button class="mcb" id="coc" type="button">CLOSE</button></div></div>
+<div class="ach" id="ach"><div class="ai" data-art="heart" data-c="#ff3b4f"></div><div><b>Achievement Get!</b><span>Welcome to OggySMP</span></div></div>
+<div class="vg" id="vg"><div class="vb" id="vb"></div><div class="vh" id="vh" data-art="villager" data-c="#c68e6a"></div></div>
+<button class="mcb g hide" id="cb" type="button" style="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:31">CART (0)</button>
+<div class="ca" id="ca"><div class="cp"><div class="mh">CART<button class="mcb" id="cx" type="button">X</button></div><div id="cl"></div><div class="ctot" id="ctot"></div><div id="cuw"></div><button class="mcb g" id="cko" type="button" style="width:100%;margin-top:12px;padding:14px">CHECKOUT ON DISCORD</button><button class="mcb m4" data-nav="pay" type="button" style="width:100%;margin-top:10px;padding:10px;font-size:9px">HOW TO PAY</button></div></div>
+<div class="tour hide" id="tour"><div class="tt"><div class="tv" data-art="villager" data-c="#c68e6a"></div><div><b>VILLAGER GUIDE</b><span id="tc"></span></div></div><p id="tx"></p><div class="tb"><button class="mcb" id="tsk" type="button">SKIP</button><button class="mcb g" id="tnx" type="button">NEXT</button></div></div>
+<div class="pet" id="pet"><div class="pi" id="pi"></div><span id="ps"></span></div>
+<canvas id="fcv" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas><div class="lights hide" id="lights"></div>
+<div class="wrap">
+  <div class="toprow">
+    <button class="mcb burger" id="bg" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+    <button class="mcb" id="lgt" type="button" style="font-size:9px;padding:11px 10px">हिन्दी</button>
+    <div class="st off" id="stb"><span class="dot"></span><span id="stt">CHECKING...</span></div>
+  </div>
+
+  <div class="lg"><div class="logo">OGGYSMP</div><div class="sp">Lifesteal SMP!</div></div>
+  <div class="hp" id="hp"></div>
+  <div class="wal" id="wal"><span class="wi" data-art="heart" data-c="#ff2d44"></span>HEART WALLET: <b id="wn">0</b></div>
+
+  <div class="fest hide" id="fest"></div>
+  <div class="dtip hide" id="dtip"><b id="dtl"></b><span id="dtx"></span><button class="mcb" id="dtc" type="button" aria-label="Close">X</button></div>
+
+  <button class="srv" id="ip" type="button">
+    <div class="si" data-art="heart" data-c="#ff3b4f"></div>
+    <div class="sn"><b>OggySMP</b><span>Lifesteal SMP</span><span><em id="ipt">CLICK TO COPY IP</em></span><span class="pl" id="pl">PLAYERS: ...</span></div>
+    <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+  </button>
+
+  <div class="dw hide" id="dw"><div class="di">D</div><div class="dt">DISCORD LIVE<br><b id="dwo">0</b> <em>ONLINE</em> / <b id="dwm" style="color:#fff">0</b> <em>MEMBERS</em><div class="da" id="dwa"></div></div><a class="mcb dcb" href="https://discord.gg/Ctq4JbSzek" target="_blank" rel="noopener" style="font-size:8px;padding:9px 10px">JOIN</a></div>
+  <div class="tk hide" id="tk"><div class="ti" data-art="bag" data-c="#4ade80"></div><div id="tkt"></div></div>
+
+  <div class="sale" id="sale"><div class="bh"><div class="bi" data-art="dragon" data-c="#ffb703"></div><b id="sn"></b></div><div class="bbar"><i id="bf"></i></div><span>ENDS IN</span><em id="sc"></em><div class="cin"><input id="scc" maxlength="20" placeholder="ENTER CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="mcb g" id="sco" type="button">APPLY</button></div><small id="scm">HAVE A CODE? ENTER IT FOR A DISCOUNT</small><div class="cin" style="margin-top:10px"><button class="mcb" id="rmb" type="button" style="flex:1;font-size:8px;padding:9px 6px">REMIND ME</button><button class="mcb" id="rcb" type="button" style="flex:1;font-size:8px;padding:9px 6px">ADD TO CALENDAR</button></div><small id="rmm" style="display:block;margin-top:8px"></small></div>
+
+  <div class="boss hide" id="boss"><div class="bh"><div class="bi" data-art="dragon" data-c="#ff3b4f"></div><b id="bossn"></b></div><div class="bbar"><i id="bossf"></i></div><span id="bossh"></span><span id="bosst"></span><span id="bossr"></span></div>
+
+  <div id="home" class="tiles">
+    <button class="tile" data-go="ranks" data-art="banner" data-c="#ffd24a" style="--b:#c2372e" type="button"><span><b>RANKS</b><small>CLICK TO OPEN</small></span></button>
+    <div class="cw"><div class="cr" data-art="creeper" data-c="#fff"></div><button class="tile" data-go="crates" data-art="key" data-c="#7ff5e4" style="--b:#0f766e" type="button"><span><b>CRATES</b><small>CLICK TO OPEN</small></span></button></div>
+    <button class="tile" data-go="coins" data-art="coin" data-c="#ffd24a" style="--b:#d68a0b" type="button"><span><b>COINS</b><small>CLICK TO OPEN</small></span></button>
+    <button class="tile" data-go="events" data-art="dragon" data-c="#ffb703" style="--b:#a3245f" type="button"><span><b>EVENTS</b><small>CLICK TO OPEN</small></span></button>
+    <button class="tile" data-go="reviews" data-art="heart" data-c="#ff6b4a" style="--b:#1f7a45" type="button"><span><b>REVIEWS</b><small>CLICK TO OPEN</small></span></button>
+  </div>
+
+  <div id="view" class="hide">
+    <div class="bar"><button class="mcb" data-go="home" type="button">&lt; BACK</button><h2 id="vt"></h2></div>
+    <div id="list"></div>
+  </div>
+
+  <footer>
+    <h4 style="color:#00e5ff">OGGYSMP</h4>
+    <p>The ultimate Lifesteal SMP.</p>
+    <button class="mcb m1" data-go="join" type="button" style="margin-bottom:18px">HOW TO JOIN</button>
+    <h4>DISCORD SERVER</h4>
+    <p>Join the community to meet new teammates and friends!</p>
+    <a class="mcb dcb" href="https://discord.gg/Ctq4JbSzek" target="_blank" rel="noopener">JOIN DISCORD</a>
+    <div class="copy">OggySMP © 2026. All Rights Reserved.<br>We are not affiliated with Mojang, Minecraft or Microsoft.</div>
+  </footer>
+  <div class="own"><span>Server Owned By Noxton Gaming</span><a class="mcb rd" href="https://youtube.com/@noxtongaming?si=rK8M26qJ3WHuu3PX" target="_blank" rel="noopener" style="flex:none;font-size:9px;padding:10px 12px">▶ YOUTUBE</a></div>
+</div>
+
+<script>
+var G={
+dragon:["o..........o","oo........oo","oaooooooooao","oaaaaaaaaaao","oaccaaaaccao","oaaaaaaaaaao",".oabaaaabao.","..oooooooo.."],
+villager:[".oooooooo.","oaaaaaaaao","obbbbbbbbo","oakgaagkao","oaaabbaaao","oaaabbaaao","oaaabbaaao","oaaaaaaaao",".obbbbbbo.","..oooooo.."],
+creeper:["gdgggdgg","ggdggggd","gkkggkkg","gkkggkkg","gggkkggg","ggkkkkgg","ggkkkkgg","ggkggkgg"],
+heart:[".oo.oo.","ocaoaao","ocaaaao","oaaaabo",".oaabo.","..obo..","...o..."],
+key:["..oooooo..",".occcaaao.","ocaaaaaabo","oaa....abo","oaa....abo","ocaaaaaabo",".obbbbbbo.","...oaabo..","...oaabo..","...oaaboo.","...oaabaao","...oaabbbo","...oaaboo.","...oooo..."],
+coin:["....oooo....","..oocccaoo..",".ocaaaaaabo.","ocaaabbaaabo","ocaaabbaaabo","ocaaabbaaabo","ocaaabbaaabo","ocaaabbaaabo",".obaaaaaabo.",".obbaaaabbo.","..oobbbboo..","....oooo...."],
+bag:["....oaao....",".....oo.....","...ocaaao...","..ocaaaaao..",".ocaaaaaaao.","ocaacaaaaabo","ocaaaaaaaabo","ocaaaaaaaabo","oabaaaaaaabo",".obaaaaaabo.","..obbbbbbo..","...oooooo..."],
+chest:[".oooooooooo.","occcccccccbo","oaaaaaaaaabo","oooooooooooo","oaaaaccaaabo","oaaaaccaaabo","oaaaaaaaaabo","obbbbbbbbbbo",".oooooooooo."],
+banner:["oooooooooo","occccccabo","oaaaaaaabo","oaaaccaabo","oaaccccabo","oaaaccaabo","oaaaaaaabo","oaaaaaaabo","oaaaaaaabo","oabaaaabbo","obaaaaaabo",".obaaaabo.","..obaabo..","...oooo..."],
+crown:["o....oo....o","oo..oaao..oo","oco.oaao.oco","oaaooaaooaao","oaaaaaaaaaao","oacaaYYaacao","oaaaaaaaaabo","obbbbbbbbbbo",".oooooooooo."],
+gem:["...oooo...","..oEEEEo..",".oEWEEEEo.","oEWEEEEEEo","oEEEEEEEbo",".oEEEEEbo.","..oEEEbo..","...oEbo...","....oo...."],
+shield:["oooooooooo","ocaaYYaaao","ocaaYYaabo","oYYYYYYYYo","oYYYYYYYYo","ocaaYYaabo","oaaaYYaabo",".oaaYYabo.","..oaaabo..","...oabo...","....oo...."],
+helm:["...oooooo...","..oaaaaaao..",".oacaaaaaabo","oacaaaaaaabo","oaaaaaaaaabo","oakkkkkkkkbo","oakkkkkkkkbo","oaaaaaaaaabo","obaaaaaaabbo",".obbbbbbbbo.","..oooooooo.."],
+star:[".....o.....","....oYo....","...oYYYo...","ooooYYYoooo","oRRYYWYYBBo",".oRRYYYBBo.","..oRYYYBo..","..oRRoBBo..",".oRRo.oBBo.",".oRo...oBo.","..o.....o.."],
+spawner:["oooooooooo","oTTTTTTTTo","oTkkkkkkTo","oTkkaakkTo","oTkaaaakTo","oTkaccakTo","oTkkaakkTo","oTkkkkkkTo","oTTTTTTTTo","oooooooooo"],
+hat:["...ooooo...","...oWWWo...","...ooooo...","....oaao...","....oaco...","...oYYYYo..","...oaacao..","..oaaaaaao.","..oYYYYYYo.",".oaaaabaaao",".obbbbbbbbo","..ooooooooo"],
+sword:["...oo...","..ocao..","..ocao..","..ocao..","..ocao..","..ocao..","..ocbo..","oYYYYYYo","..oNNo..","..oNMo..","..oNMo..",".oYYYYo."],
+snowman:["..ooooo..",".oWWWWWo.",".oWkWkWo.",".oWWOWWo.","..oWWWo..",".oRRRRRo.","oWWWWWWWo","oWWWkWWWo","oWWWWWWWo",".oWWkWWo.","..ooooo.."],
+ender:["VVVVVVVV","VkkkkkkV","VPPkkPPV","VWWkkWWV","VkkkkkkV","VkVVVVkV","VkkkkkkV","VVVVVVVV"],
+magma:["oooooooo","oQQQQQQo","oQYQQYQo","oQQQQQQo","oQQOOQQo","oQOQQOQo","oQQQQQQo","oooooooo"],
+ghast:["oooooooooooo","oWWWWWWWWWWo","oWWWWWWWWWWo","oWkkWWWWkkWo","oWWWWWWWWWWo","oWWWWRRWWWWo","oWWWWWWWWWWo","oWWWWWWWWWWo","oWWWWWWWWWWo","oWWoWWWWoWWo","oWWoWWWWoWWo","oooooooooooo"]};
+function art(t){var g=G[t],h=g.length,w=g[0].length,s='<svg viewBox="0 0 '+w+' '+h+'" shape-rendering="crispEdges" aria-hidden="true">';
+for(var y=0;y<h;y++){var x=0;while(x<w){var c=g[y][x];if(c==="."){x++;continue}var e=x;while(e<w&&g[y][e]===c)e++;s+='<rect class="p'+c+'" x="'+x+'" y="'+y+'" width="'+(e-x)+'" height="1.02"/>';x=e}}return s+'</svg>'}
+var st=document.createElement("style");
+st.textContent=".pa{fill:var(--c)}.pb{fill:color-mix(in srgb,var(--c) 50%,#000)}.pc{fill:color-mix(in srgb,var(--c) 45%,#fff)}.po{fill:#0a0a14}.pg{fill:#58c23a}.pd{fill:#3f9a2a}.pk{fill:#0a0a0a}.pW{fill:#fff}.pY{fill:#ffd24a}.pR{fill:#e23b3b}.pB{fill:#3b82f6}.pS{fill:#c3ccd6}.pT{fill:#5b6775}.pN{fill:#9a6a3a}.pM{fill:#4a2f10}.pE{fill:#22c55e}.pO{fill:#ff8a1f}.pP{fill:#e879f9}.pQ{fill:#8a1c1c}.pV{fill:#2b1450}";
+document.head.appendChild(st);
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll("[data-art]").forEach(function(e){e.style.setProperty("--c",e.dataset.c);e.insertAdjacentHTML("afterbegin",art(e.dataset.art))});
+var hp="";for(var n=0;n<10;n++)hp+=art("heart");
+$("hp").innerHTML=hp;$("hp").style.setProperty("--c","#ff2d44");
+
+var D={
+ranks:{t:"LIFESTEAL RANKS",it:[["Monarch","₹99","#4ade80"],["Merchant","₹299","#38bdf8"],["Lord","₹549","#a78bfa"],["Titan","₹699","#fb923c"],["Patron+","₹999","#f43f5e"],["Oggy+","₹1499","#ffd24a","BEST RANK"]]},
+crates:{t:"LIFESTEAL CRATES",it:[["Common Key","₹19","#9ca3af"],["Fresh Key","₹39","#4ade80"],["Spawner Key","₹49","#fb923c"],["Clown Key","₹59","#e879f9"],["Saber Key","₹99","#38bdf8"]]},
+coins:{t:"LIFESTEAL COINS",it:[["1,000 Coins","₹149","#4ade80"],["1,500 Coins","₹199","#38bdf8"],["2,000 Coins","₹289","#a78bfa"],["3,000 Coins","₹349","#fb923c"],["5,000 Coins","₹529","#f43f5e"],["10,000 Coins","₹899","#ffd24a","BEST VALUE"]]}
+};
+var L="https://discord.gg/vmqveDhF4S",PL="";
+try{PL=localStorage.getItem("oggy_pl")||""}catch(e){}
+var RL={"Monarch":["M","#ff9a1f"],"Merchant":["Ma","#3b82f6"],"Lord":["L","#ffb703"],"Titan":["T","#ffe033"],"Patron+":["P","rainbow"],"Oggy+":["O","#00e5ff"],"Common Key":["C","#9ca3af"],"Fresh Key":["F","#4ade80"],"Spawner Key":["S","#fb923c"],"Clown Key":["Cl","#e879f9"],"Saber Key":["Sa","#38bdf8"]};
+function rl(n){var m=RL[n]||[n.charAt(0),"#fff"],rb=m[1]==="rainbow";return '<span class="rl'+(rb?" rb":"")+(m[0].length>1?" s":"")+'"'+(rb?"":' style="color:'+m[1]+'"')+'>'+m[0]+'</span>'}
+function pr(v){if(DISC&&live()){var n=parseInt(v.replace(/\D/g,""),10);return '<s style="color:#888;font-size:10px">'+v+'</s> <span>\u20b9'+Math.round(n*(100-DISC)/100)+'</span> <span style="color:#55ff55;font-size:9px">-'+DISC+'%</span>'}return '<span>'+v+'</span>'}
+function render(k){
+  if(PG[k]){$("vt").textContent=PG[k][0];$("list").innerHTML=PG[k][1]();if(k==="join")mkqr();return}
+  var d=D[k];
+  $("list").innerHTML=userBar()+'<div class="inv">'+d.it.map(function(x,i){return '<button class="is" type="button" data-sel="'+k+':'+i+'" style="--c:'+x[2]+'">'+ico(k,i,x)+'<small>₹'+ep(x[1])+'</small></button>'}).join('')+'</div><div id="det"></div>'+(k==="ranks"&&PERKS.length?'<button class="mcb m1" data-nav="compare" type="button" style="width:100%;margin-top:14px">COMPARE RANKS</button>':'');
+  $("vt").textContent=d.t;sel(k,SI[k]||0);
+}
+function go(k){
+  if(k==="home"){$("view").classList.add("hide");$("home").classList.remove("hide")}
+  else{CUR=k;render(k);$("home").classList.add("hide");$("view").classList.remove("hide")}
+  document.querySelectorAll(".hs").forEach(function(h){h.classList.toggle("on",h.dataset.go===k)});
+  window.scrollTo(0,0);
+  if(AN[k])unlock("v"+k,AN[k],k==="ranks"?"banner":k==="crates"?"key":"coin",k==="ranks"?"#ffd24a":k==="crates"?"#e879f9":"#fbbf24");
+}
+document.querySelector(".sp").textContent=["Lifesteal SMP!","Hearts = Life!","Join the fun!","Keep your hearts!","Now with Oggy+!","Beware of Creepers!"][Math.floor(Math.random()*6)];
+var AC;function snd(){if(MUTE)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(900,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+.12)}catch(e){}}
+document.addEventListener("pointerdown",function(e){if(!e.target.closest(".mcb,.tile,.srv"))return;snd();for(var i=0;i<9;i++){var o=document.createElement("i");o.className="xp";o.style.left=e.clientX+"px";o.style.top=e.clientY+"px";if(i%3===0)o.style.background="#ffe45c";document.body.appendChild(o);(function(o){var a=Math.random()*6.28,d=30+Math.random()*55;requestAnimationFrame(function(){requestAnimationFrame(function(){o.style.transform="translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d-30)+"px)";o.style.opacity="0"})});setTimeout(function(){o.remove()},750)})(o)}});
+window.addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-window.innerHeight;$("xpi").style.width=(h>0?window.scrollY/h*100:0)+"%"});
+
+
+function artR(t,a,b){G["_"+t+a]=G[t].slice(a,b);return art("_"+t+a)}
+function openCrate(c){var cs=$("cs");cs.className="cs";cs.style.setProperty("--c",c);cs.innerHTML='<div class="rw" id="rw"></div><div class="lid">'+artR("chest",0,4)+'</div><div class="bs">'+artR("chest",4,9)+'</div>';$("ct").textContent="TAP OPEN!";$("co").classList.add("on")}
+/* EDIT: rewards ka naam / chance (%) yahan badlo */
+var RW=[["COMMON","#9ca3af",50,[["100 Coins","coin"],["Common Key","key"]]],["RARE","#38bdf8",30,[["500 Coins","bag"],["Fresh Key","key"]]],["EPIC","#e879f9",15,[["1 Day Rank","banner"],["2 Hearts","heart"]]],["LEGENDARY","#ffd24a",5,[["Spawner Key","chest"],["+5 Hearts","heart"]]]];
+$("cob").onclick=function(){var cs=$("cs");if(cs.classList.contains("open"))return;csnd("open");var r=Math.random()*100,t=0,g=RW[0];for(var j=0;j<RW.length;j++){t+=RW[j][2];if(r<t){g=RW[j];break}}
+var p=g[3][Math.floor(Math.random()*g[3].length)],rw=$("rw");rw.style.setProperty("--c",g[1]);rw.innerHTML=art(p[1]);cs.style.setProperty("--c",g[1]);cs.classList.add("open");
+$("ct").innerHTML='<span style="color:'+g[1]+'">'+g[0]+'</span><br>'+p[0];unlock("crate","Lucky Opener","chest","#e879f9");var hm=p[0].match(/(\d+)\s*Hearts/);if(hm)addH(+hm[1]);
+if(g[0]==="LEGENDARY"){csnd("legend");unlock("leg","LEGENDARY Drop!","chest","#ffd24a");for(var k=0;k<3;k++)burst(innerWidth/2,innerHeight/2,g[1])}};
+$("coc").onclick=function(){csnd("close");$("co").classList.remove("on")};
+document.addEventListener("click",function(e){var s=e.target.closest("[data-open]");if(s)openCrate(s.dataset.open)});
+function burst(x,y,c){for(var i=0;i<8;i++){var o=document.createElement("i");o.className="xp";o.style.left=x+"px";o.style.top=y+"px";o.style.background=c;o.style.boxShadow="0 0 0 2px #000";document.body.appendChild(o);(function(o){var a=Math.random()*6.28,d=25+Math.random()*40;requestAnimationFrame(function(){requestAnimationFrame(function(){o.style.transform="translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d+20)+"px)";o.style.opacity="0"})});setTimeout(function(){o.remove()},750)})(o)}}
+var lost=0,sp0=null;
+$("hp").addEventListener("click",function(e){var s=e.target.closest("svg");if(!s||sp0)return;var r=s.getBoundingClientRect(),was=s.classList.contains("lost");s.classList.toggle("lost");lost+=was?-1:1;if(!was)unlock("heart","Ouch! Lost a Heart","heart","#ff2d44");snd();burst(r.left+r.width/2,r.top+r.height/2,was?"#55ff55":"#ff2d44");
+if(lost>=10){var sp=document.querySelector(".sp");sp0=sp.textContent;sp.textContent="ALL HEARTS LOST!";setTimeout(function(){document.querySelectorAll("#hp svg").forEach(function(h){h.classList.remove("lost")});lost=0;sp.textContent=sp0;sp0=null},2200)}});
+var T0=Date.now(),NT=[[3,16,15],[10,44,41],[15,74,68]],DY=[[14,70,66],[22,110,102],[40,150,138]];
+function mixc(A,B,t){return "rgb("+A.map(function(v,i){return Math.round(v+(B[i]-v)*t)}).join(",")+")"}
+function sky(){var tn=TH==="nether",te=TH==="end";$("sun").style.display=$("moon").style.display=(tn||te)?"none":"";
+if(tn||te){document.body.style.background=tn?"linear-gradient(#2b0505,#5c1010 60%,#a8330a) fixed":"linear-gradient(#0a0618,#1a0f3a 60%,#2d1b69) fixed";$("stw").style.opacity=te?1:0;return}
+var th=2*Math.PI*(0.5+((Date.now()-T0)/150000)%1),d=(1+Math.cos(th))/2;d=Math.min(1,Math.max(0,(d-.2)/.6));
+document.body.style.background="linear-gradient("+mixc(NT[0],DY[0],d)+","+mixc(NT[1],DY[1],d)+" 60%,"+mixc(NT[2],DY[2],d)+") fixed";
+$("stw").style.opacity=1-d;var W=innerWidth,H=innerHeight;
+$("sun").style.transform="translate("+(W/2+.42*W*Math.sin(th)-17)+"px,"+(.55*H-.45*H*Math.cos(th)-17)+"px)";
+$("moon").style.transform="translate("+(W/2-.42*W*Math.sin(th)-17)+"px,"+(.55*H+.45*H*Math.cos(th)-17)+"px)"}
+sky();setInterval(sky,400);
+var cv=$("rn"),cx=cv.getContext("2d"),W2,H2,dr=[],rain=0,fl=0,bolt=[];
+function rs(){W2=cv.width=innerWidth;H2=cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(var q=0;q<70;q++)dr.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:9+Math.random()*8});
+function wl(){cx.clearRect(0,0,W2,H2);if(rain>.02){cx.fillStyle="rgba(150,230,220,"+(.5*rain)+")";dr.forEach(function(d){cx.fillRect(d.x,d.y,2,10);d.y+=d.s;d.x-=1.5;if(d.y>H2){d.y=-10;d.x=Math.random()*W2}})}
+if(fl>0){cx.fillStyle="rgba(255,255,255,"+fl*.5+")";cx.fillRect(0,0,W2,H2);cx.strokeStyle="rgba(255,255,255,"+Math.min(1,fl*1.6)+")";cx.lineWidth=4;cx.beginPath();bolt.forEach(function(p,i){i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.stroke();fl-=.05}
+requestAnimationFrame(wl)}wl();
+var wt=0;setInterval(function(){wt=(wt+1)%60;var on=wt>=10&&wt<35&&TH==="over";rain=Math.max(0,Math.min(1,rain+(on?.1:-.1)));if(on&&Math.random()<.2){fl=.9;var x=Math.random()*W2;bolt=[[x,0]];for(var y=0;y<H2*.55;y+=36){x+=Math.random()*50-25;bolt.push([x,y+36])}}},1000);
+var mn=$("menu");function mo(v){mn.classList[v?"add":"remove"]("on")}
+$("bg").onclick=function(){mo(1)};$("mx").onclick=function(){mo(0)};mn.onclick=function(e){if(e.target===mn)mo(0)};
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){var g=b.dataset.go;mo(0);if(g==="ip")$("ip").click();else go(g)}});
+$("ip").onclick=function(){
+  try{navigator.clipboard.writeText("play.oggysmp.net")}catch(e){}
+  $("ipt").textContent="COPIED!";unlock("ip","Server Found! IP Copied","key","#4ade80");
+  setTimeout(function(){$("ipt").textContent="CLICK TO COPY IP"},2000);
+};
+
+function showS(on,n,m){$("pl").innerHTML=(on&&n!=null)?'PLAYERS: <em style="color:#55ff55">'+n+'/'+m+'</em>':'SERVER IS <em style="color:#55ff55">ONLINE</em>';$("stt").textContent="ONLINE";$("stb").classList.remove("off")}
+function nrm(d){if(!d)return null;return{on:!!d.online,n:d.players&&d.players.online,m:d.players&&d.players.max}}
+function ping(){
+showS(false);
+var H="play.oggysmp.net";
+fetch("https://api.mcstatus.io/v2/status/java/"+H).then(function(r){return r.json()}).then(nrm).then(function(v){if(v&&v.on&&v.n!=null)showS(true,v.n,v.m)}).catch(function(){})}
+ping();setInterval(ping,30000);
+document.addEventListener("click",function(e){var b=e.target.closest("[data-perk]");if(b){$("pk"+b.dataset.perk).classList.toggle("hide")}});
+var CUR="",AN={ranks:"Window Shopping",crates:"Crate Hunter",coins:"Coin Collector"},AQ=[],AB=true,AD={};
+try{AD=JSON.parse(localStorage.getItem("oggy_ach")||"{}")}catch(e){}
+function unlock(id,t,ic,c){if(AD[id])return;AD[id]=1;try{localStorage.setItem("oggy_ach",JSON.stringify(AD))}catch(e){}AQ.push([t,ic,c]);nxt()}
+function nxt(){if(AB||!AQ.length)return;AB=true;var a=AQ.shift(),el=$("ach"),i=el.querySelector(".ai");i.innerHTML=art(a[1]);i.style.setProperty("--c",a[2]);el.querySelector("span").textContent=a[0];el.classList.add("on");setTimeout(function(){el.classList.remove("on");setTimeout(function(){AB=false;nxt()},600)},3800)}
+
+document.addEventListener("click",function(e){if(e.target.closest("a[href*='discord']"))unlock("dc","Joined the Squad","key","#5865f2")});
+/* EDIT: sale ka naam aur end date yahan badlo */
+/* EDIT: codes aur discount % yahan likho, jaise {"NEWYEAR":20,"OGGY10":10} */
+var CODES={"NEWYEAR":20,"OGGYSMP":40},DISC=0,CODE="",SALE_NAME="NEW YEAR SALE",SALE_START=new Date("2026-12-01T00:00:00"),SALE_END=new Date("2026-12-31T23:59:59");
+function pd(n){return(n<10?"0":"")+n}
+function tick(){var d=SALE_END-Date.now();if(d<=0){$("sale").classList.add("hide");return}$("sn").textContent="ENDER DRAGON: "+SALE_NAME;$("bf").style.width=Math.max(0,Math.min(100,d/(SALE_END-SALE_START)*100))+"%";$("sc").textContent=Math.floor(d/864e5)+"D "+pd(Math.floor(d/36e5)%24)+"H "+pd(Math.floor(d/6e4)%60)+"M "+pd(Math.floor(d/1e3)%60)+"S"}
+tick();setInterval(tick,1000);
+function live(){return SALE_END-Date.now()>0}
+function applyCode(c,q){c=(c||"").trim().toUpperCase();var m=$("scm");
+if(!live())return;
+if(CODES[c]){DISC=CODES[c];CODE=c;try{localStorage.setItem("oggy_code",c)}catch(e){}m.textContent="CODE "+c+" APPLIED: "+DISC+"% OFF! CHECK PRICES";$("sco").textContent="APPLIED";$("scc").value=c;
+if(!q){unlock("code","Code Hunter","bag","#4ade80");var r=$("sco").getBoundingClientRect();burst(r.left+r.width/2,r.top,"#55ff55")}
+if(CUR&&!$("view").classList.contains("hide"))render(CUR)}
+else{m.textContent="INVALID CODE. TRY AGAIN";$("sco").textContent="APPLY"}}
+$("sco").onclick=function(){applyCode($("scc").value)};
+$("scc").addEventListener("keydown",function(e){if(e.key==="Enter")applyCode($("scc").value)});
+try{var sv=localStorage.getItem("oggy_code");if(sv)applyCode(sv,true)}catch(e){}
+
+
+var MUTE=false;try{MUTE=localStorage.getItem("oggy_mute")==="1"}catch(e){}
+function sm(){$("mt").textContent="SOUND: "+(MUTE?"OFF":"ON")}sm();
+$("mt").onclick=function(){MUTE=!MUTE;try{localStorage.setItem("oggy_mute",MUTE?"1":"0")}catch(e){}sm();snd()};
+function introDone(){$("ach").classList.add("on");setTimeout(function(){$("ach").classList.remove("on")},4500);setTimeout(function(){AB=false;nxt()},5200)}
+setTimeout(introDone,800)
+/* EDIT: FAQ (sawal, jawab) */
+var FQ=[];
+var PG={
+join:["HOW TO JOIN",function(){var S=["Open Minecraft <b>Java Edition</b>.","Go to <b>Multiplayer</b> &gt; <b>Add Server</b>.","Server address: <b>play.oggysmp.net</b><br><button class=\"mcb g\" style=\"margin-top:8px;font-size:9px\" onclick=\"$('ip').click()\">COPY IP</button><br><div id=\"qr\" class=\"qrb\"></div>","Join our <b>Discord</b> for ranks, support and updates.<br><a class=\"mcb dcb\" style=\"margin-top:8px;font-size:9px\" href=\"https://discord.gg/Ctq4JbSzek\" target=\"_blank\" rel=\"noopener\">JOIN DISCORD</a>"];
+return S.map(function(t,i){return '<div class="stp"><i>'+(i+1)+'</i><div>'+T(t)+'</div></div>'}).join("")+'<div class="hint" style="margin:22px 0 14px">FAQ</div>'+FQL().map(function(f){return '<details class="fq"><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join("")}],
+};
+
+var TH="over",THS=[["over","OVERWORLD"],["nether","NETHER"],["end","THE END"],["snow","WINTER"]];
+try{var st0=localStorage.getItem("oggy_th");if(THS.some(function(x){return x[0]===st0}))TH=st0}catch(e){}
+var pc=$("pt"),px=pc.getContext("2d"),PW,PH,PS=[];
+function prs(){PW=pc.width=innerWidth;PH=pc.height=innerHeight}prs();addEventListener("resize",prs);
+function initP(){PS=[];for(var n=0;n<(TH==="snow"?70:40);n++)PS.push({x:Math.random()*PW,y:Math.random()*PH,v:Math.random()*.6+.3,p:Math.random()*6.28,s:2+2*Math.floor(Math.random()*2)})}
+function pl(){px.clearRect(0,0,PW,PH);for(var i=0;i<PS.length;i++){var q=PS[i];q.p+=.03;var a=.35+.65*Math.abs(Math.sin(q.p*1.3));
+if(TH==="over"){q.x+=Math.sin(q.p)*.5;q.y+=Math.cos(q.p*.7)*.4;px.fillStyle="rgba(190,255,90,"+a+")"}
+else if(TH==="snow"){q.y+=q.v+.4;q.x+=Math.sin(q.p)*.6;px.fillStyle="rgba(255,255,255,.85)"}
+else if(TH==="nether"){q.y-=q.v+.3;q.x+=Math.sin(q.p)*.5;px.fillStyle=i%2?"rgba(255,150,40,.85)":"rgba(255,70,30,.8)"}
+else{q.y-=q.v*.6;q.x+=Math.sin(q.p)*.7;px.fillStyle="rgba(255,140,110,"+a+")"}
+if(q.y<-6)q.y=PH+6;if(q.y>PH+6)q.y=-6;if(q.x<-6)q.x=PW+6;if(q.x>PW+6)q.x=-6;
+px.fillRect(Math.round(q.x),Math.round(q.y),q.s,q.s)}requestAnimationFrame(pl)}
+initP();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)pl();
+function thName(){for(var i=0;i<THS.length;i++)if(THS[i][0]===TH)return THS[i][1]}
+function setTh(t){TH=t;try{localStorage.setItem("oggy_th",t)}catch(e){}$("th").textContent="THEME: "+thName();initP();sky();
+var u={nether:["We Need to Go Deeper","bag","#ff7a3a"],end:["The End?","dragon","#ffb703"],snow:["Winter Is Here","heart","#7dd3fc"]}[t];if(u)unlock("th"+t,u[0],u[1],u[2])}
+$("th").textContent="THEME: "+thName();
+$("th").onclick=function(){for(var i=0;i<THS.length;i++)if(THS[i][0]===TH)break;setTh(THS[(i+1)%THS.length][0])};
+sky();
+var VT=0,vtm;
+function say(){var a=["Hearts = Life! Keep them safe!","Copy the IP and join the server!","Tap a slot to inspect it. Crates can be previewed!","Join our Discord for help!"];if(live())a.push("Sale on! Have a code? Enter it in the sale banner!");
+$("vb").textContent=a[VT++%a.length];$("vb").classList.add("on");clearTimeout(vtm);vtm=setTimeout(function(){$("vb").classList.remove("on")},6000)}
+$("vh").onclick=function(){say();snd()};
+setTimeout(say,9000);setInterval(say,30000);
+
+function mkqr(){var e=$("qr");if(!e||!window.QRCode)return;e.innerHTML="";new QRCode(e,{text:"play.oggysmp.net",width:280,height:280,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}
+var CART=[];
+function ep(v){var n=parseInt(v.replace(/\D/g,""),10);return DISC&&live()?Math.round(n*(100-DISC)/100):n}
+function cn(c){return (c[0]==="coins"?"":({ranks:"Rank",crates:"Crate"})[c[0]]+": ")+D[c[0]].it[c[1]][0]}
+function cartUI(){var n=CART.length,h="",t=0;$("cb").textContent="CART ("+n+")";$("cb").classList.toggle("hide",!n);
+CART.forEach(function(c,j){var p=ep(D[c[0]].it[c[1]][1]);t+=p;h+='<div class="ci"><span>'+cn(c)+'<br><em>\u20b9'+p+'</em></span><button class="mcb rd" type="button" data-rm="'+j+'">X</button></div>'});
+$("cl").innerHTML=h||"Cart empty";$("cuw").innerHTML=n?userBar():"";$("ctot").textContent=n?"TOTAL: \u20b9"+t:"";if(!n)$("ca").classList.remove("on")}
+$("cb").onclick=function(){cartUI();$("ca").classList.add("on")};
+$("cx").onclick=function(){$("ca").classList.remove("on")};
+$("ca").onclick=function(e){if(e.target===$("ca"))$("ca").classList.remove("on")};
+document.addEventListener("click",function(e){var a=e.target.closest("[data-add]");
+if(a){var q=a.dataset.add.split(":");CART.push([q[0],+q[1]]);cartUI();a.textContent="ADDED!";setTimeout(function(){a.textContent="+ CART"},900);unlock("cart","Shopping Spree","bag","#4ade80");return}
+var r=e.target.closest("[data-rm]");if(r){CART.splice(+r.dataset.rm,1);cartUI()}});
+$("cko").onclick=function(){if(!CART.length)return;var t=0,l=CART.map(function(c){var p=ep(D[c[0]].it[c[1]][1]);t+=p;return "- "+cn(c)+" (\u20b9"+p+")"});
+var tx="OggySMP Order:\n"+l.join("\n")+(PL?"\nUsername: "+PL:"")+"\nTotal: \u20b9"+t+(CODE&&DISC&&live()?"\nCode: "+CODE:"");
+try{navigator.clipboard.writeText(tx)}catch(e){}notify("[CART CHECKOUT TRY]"+String.fromCharCode(10)+tx);$("ctot").textContent="ORDER COPIED! PASTE IT IN YOUR DISCORD TICKET";window.open(L,"_blank","noopener")};
+
+/* ===== NEW FEATURES ===== */
+var SI={},HW=0;
+try{var hw0=localStorage.getItem("oggy_hw");HW=hw0===null?3:(parseInt(hw0,10)||0)}catch(e){HW=3}
+function saveH(){try{localStorage.setItem("oggy_hw",String(HW))}catch(e){}}
+function renderWal(){$("wn").textContent=HW}
+function addH(n){HW=Math.max(0,HW+n);saveH();renderWal();var w=$("wal");w.classList.remove("pop");void w.offsetWidth;w.classList.add("pop");if(HW>=10)unlock("h10","Heart Hoarder","heart","#ff2d44")}
+try{var tdy=new Date().toDateString();if(localStorage.getItem("oggy_hd")!==tdy){localStorage.setItem("oggy_hd",tdy);if(localStorage.getItem("oggy_hw")!==null)HW+=1;saveH()}}catch(e){}
+renderWal();
+
+/* chest sounds */
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function tn(ty,f1,f2,t0,d,v){var c=ac(),t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}
+function thud(t0,v){var c=ac(),n=(c.sampleRate*.12)|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type="lowpass";f.frequency.value=380;s.buffer=b;g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t0)}
+function csnd(k){if(MUTE)return;try{
+if(k==="open"){tn("sawtooth",95,230,0,.5,.05);tn("sawtooth",101,245,0,.5,.03);tn("square",60,45,.52,.12,.06);thud(.52,.5);[523,659,784,1047].forEach(function(f,i){tn("square",f,f,.62+i*.08,.1,.04)})}
+else if(k==="close"){tn("sawtooth",230,90,0,.35,.04);thud(.36,.6);tn("square",70,40,.36,.1,.06)}
+else if(k==="legend"){[523,659,784,1047,1319,1568].forEach(function(f,i){tn("triangle",f,f,1.05+i*.09,.25,.07)})}
+else if(k==="pick"){tn("square",660,880,0,.05,.04)}
+else if(k==="coin"){tn("square",988,988,0,.07,.04);tn("square",1319,1319,.07,.2,.04)}
+}catch(e){}}
+
+/* inventory shop */
+function ico(k,i,x){var ic=k==="coins"?["coin","coin","bag","bag","chest","chest"][i]:k==="ranks"?["crown","gem","shield","helm","star","dragon"][i]:["chest","key","spawner","hat","sword"][i];return art(ic)}
+function pIco(t){t=t.toLowerCase();return /prefix/.test(t)?["banner","#ffd24a"]:/kit/.test(t)?["chest","#fb923c"]:/home/.test(t)?["bag","#38bdf8"]:/fly/.test(t)?["dragon","#ffb703"]:/queue/.test(t)?["key","#e879f9"]:["heart","#ff3b4f"]}
+function sel(k,i){SI[k]=i;document.querySelectorAll(".is").forEach(function(b){b.classList.toggle("on",b.dataset.sel===k+":"+i)});
+var x=D[k].it[i],h='<div class="tip det" style="--c:'+x[2]+'"><div class="nm"><span class="pi" style="display:inline-block;vertical-align:middle;margin-right:8px;width:28px;height:28px">'+ico(k,i,x)+'</span>'+x[0]+'</div><div class="lore">Price: '+pr(x[1])+'</div>';
+if(x[3])h+='<div class="lore q">★ '+x[3]+'</div>';
+if(k==="ranks"){var pk=perksFor(x[0]);if(pk)h+='<div class="pkg">'+pk+'</div>'}
+if(k==="coins"){var cn2=parseInt(x[0].replace(/\D/g,""),10),cp=parseInt(x[1].replace(/\D/g,""),10);h+='<div class="lore q">'+(Math.round(cn2/cp*10)/10)+' coins per ₹1</div>'}
+h+='<div class="btns"><a class="mcb g" data-buy="'+k+':'+i+'" href="'+L+'" target="_blank" rel="noopener">BUY</a><button class="mcb" type="button" data-add="'+k+':'+i+'">+ CART</button>'+(k==="crates"?'<button class="mcb m3" type="button" data-open="'+x[2]+'">PREVIEW</button>':'')+'</div></div>';
+$("det").innerHTML=h}
+document.addEventListener("click",function(e){var s=e.target.closest("[data-sel]");if(s){var q=s.dataset.sel.split(":");csnd("pick");sel(q[0],+q[1])}});
+
+
+/* live discord widget */
+var DI="Ctq4JbSzek";
+function dscan(){fetch("https://discord.com/api/v9/invites/"+DI+"?with_counts=true").then(function(r){return r.json()}).then(function(d){
+if(!d||d.approximate_member_count==null)throw 0;
+$("dwo").textContent=d.approximate_presence_count;$("dwm").textContent=d.approximate_member_count;$("dw").classList.remove("hide");
+if(d.guild&&d.guild.id)fetch("https://discord.com/api/guilds/"+d.guild.id+"/widget.json").then(function(r){return r.json()}).then(function(w){if(!w||!w.members)return;var a=$("dwa");a.innerHTML="";w.members.slice(0,8).forEach(function(u){var i=document.createElement("img");i.src=u.avatar_url;i.alt="";i.title=u.username;a.appendChild(i)})}).catch(function(){})
+}).catch(function(){})}
+dscan();setInterval(dscan,120000);
+
+/* recent purchases ticker. EDIT: add REAL purchases as [player, item, "time ago"]. Add ?demo to the URL to preview. */
+var RECENT=[];
+if(/[?&]demo\b/.test(location.search))RECENT=[["Steve","Lord Rank","2m ago"],["Alex","Fresh Key","14m ago"],["Noob123","5,000 Coins","1h ago"]];
+(function(){if(!RECENT.length)return;var tk=$("tk"),tx=$("tkt"),i=0;tk.classList.remove("hide");
+function show(){var r=RECENT[i++%RECENT.length];tx.textContent="";var a=document.createElement("b");a.textContent=r[0];tx.appendChild(a);tx.appendChild(document.createTextNode(" bought "));var c=document.createElement("em");c.textContent=r[1];tx.appendChild(c);tx.appendChild(document.createTextNode(" - "+r[2]));tx.classList.remove("in");void tx.offsetWidth;tx.classList.add("in")}
+show();setInterval(show,4000)})();
+
+/* ===== LANGUAGE (EN / HI) ===== */
+var LANG="en";try{LANG=localStorage.getItem("oggy_lang")==="hi"?"hi":"en"}catch(e){}
+var HI={
+"MENU":"मेनू","HOME":"होम","RANKS":"रैंक","CRATES":"क्रेट्स","COINS":"कॉइन्स","EVENTS":"इवेंट्स","REVIEWS":"रिव्यू","HOW TO JOIN":"कैसे जुड़ें",
+"COPY SERVER IP":"सर्वर IP कॉपी करें","JOIN DISCORD":"डिस्कॉर्ड जुड़ें","JOIN":"जुड़ें","CLICK TO OPEN":"खोलने के लिए टैप करें","CLICK TO COPY IP":"IP कॉपी करने के लिए टैप करें",
+"COPIED!":"कॉपी हो गया!","COPY IP":"IP कॉपी करें","CHECKING...":"जाँच रहे हैं...","STATUS N/A":"स्टेटस उपलब्ध नहीं","ONLINE":"ऑनलाइन","OFFLINE":"ऑफलाइन","SERVER IS":"सर्वर",
+"PLAYERS:":"खिलाड़ी:","HEART WALLET:":"हार्ट वॉलेट:","The ultimate Lifesteal SMP.":"सबसे शानदार लाइफस्टील SMP।","DISCORD SERVER":"डिस्कॉर्ड सर्वर",
+"Join the community to meet new teammates and friends!":"कम्युनिटी से जुड़ें और नए दोस्त व टीममेट बनाएँ!","< BACK":"< वापस","DISCORD LIVE":"डिस्कॉर्ड लाइव","MEMBERS":"मेंबर्स",
+"LIFESTEAL RANKS":"लाइफस्टील रैंक","LIFESTEAL CRATES":"लाइफस्टील क्रेट्स","LIFESTEAL COINS":"लाइफस्टील कॉइन्स","BUY":"खरीदें","+ CART":"+ कार्ट","ADDED!":"जोड़ दिया!","PREVIEW":"प्रीव्यू",
+"Price:":"कीमत:","★ BEST RANK":"★ सबसे बेस्ट रैंक","★ BEST VALUE":"★ सबसे किफ़ायती","Cart empty":"कार्ट खाली है","CART":"कार्ट","CHECKOUT ON DISCORD":"डिस्कॉर्ड पर चेकआउट",
+"ENDS IN":"खत्म होने में","APPLY":"लगाएँ","APPLIED":"लग गया","ENTER CODE":"कोड डालें","OPEN":"खोलें","CLOSE":"बंद करें","TAP OPEN!":"OPEN दबाएँ!","FAQ":"अक्सर पूछे जाने वाले सवाल",
+"Server Owned By Noxton Gaming":"सर्वर के मालिक: Noxton Gaming","▶ YOUTUBE":"▶ यूट्यूब","OggySMP © 2026. All Rights Reserved.":"OggySMP © 2026. सर्वाधिकार सुरक्षित।",
+"We are not affiliated with Mojang, Minecraft or Microsoft.":"हमारा Mojang, Minecraft या Microsoft से कोई संबंध नहीं है।","Achievement Get!":"उपलब्धि मिली!","Welcome to OggySMP":"OggySMP में स्वागत है",
+"Server address:":"सर्वर एड्रेस:","BLUB!":"बुलब!","VWOOP!":"वूप!","BRRR!":"ब्रर्र!","Overworld! Watch out for creepers!":"ओवरवर्ल्ड! क्रीपर्स से बचकर रहना!","Welcome to the Nether! Beware of ghasts!":"नेदर में स्वागत है! घास्ट से सावधान!","The End... Don't look at the Endermen!":"द एंड... एंडरमैन की आँखों में मत देखना!","Winter is here! Stay warm!":"सर्दी आ गई! गर्म रहना!","COMPARE RANKS":"रैंक कंपेयर करें","PAYMENT GUIDE":"पेमेंट गाइड","HOW TO PAY":"पेमेंट कैसे करें","RANK COMPARE":"रैंक कंपेयर","< RANKS":"< रैंक","PRICE":"कीमत","PERKS COMING SOON":"पर्क्स जल्द आ रहे हैं","Ask on Discord for the full list of rank perks.":"रैंक के सभी पर्क्स जानने के लिए डिस्कॉर्ड में पूछें।","UPI ID":"UPI ID","COPY UPI":"UPI कॉपी करें","Pick a Rank, Crate or Coin pack and tap BUY. A Discord ticket opens.":"कोई रैंक, क्रेट या कॉइन पैक चुनें और BUY दबाएँ। डिस्कॉर्ड टिकट खुलेगा।","Paste the copied order in the ticket and tell us your Minecraft username.":"कॉपी किया ऑर्डर टिकट में पेस्ट करें और अपना माइनक्राफ्ट यूज़रनेम बताएँ।","Staff will confirm the price. Pay the exact amount by UPI.":"स्टाफ कीमत कन्फर्म करेगा। UPI से सही रकम भेजें।","Send the payment screenshot in the ticket.":"पेमेंट का स्क्रीनशॉट टिकट में भेजें।","Staff verify it and give you your item in-game.":"स्टाफ चेक करके आपका आइटम गेम में देगा।","Only pay after staff confirm your order in the ticket.":"सिर्फ तब पेमेंट करें जब स्टाफ टिकट में आपका ऑर्डर कन्फर्म कर दे।","SAVE":"सेव","MINECRAFT USERNAME":"माइनक्राफ्ट यूज़रनेम","ENTER YOUR MINECRAFT USERNAME (OPTIONAL)":"अपना माइनक्राफ्ट यूज़रनेम डालें (ज़रूरी नहीं)","INVALID USERNAME. USE 3-16 LETTERS, NUMBERS OR _":"गलत यूज़रनेम। 3-16 अक्षर, अंक या _ ही डालें","ORDER COPIED! PASTE IT IN THE TICKET":"ऑर्डर कॉपी हो गया! टिकट में पेस्ट करें","INVALID CODE. TRY AGAIN":"गलत कोड। फिर कोशिश करें","NO EVENTS SCHEDULED YET":"अभी कोई इवेंट तय नहीं है","NO REVIEWS YET":"अभी कोई रिव्यू नहीं है",
+"Check our Discord for upcoming events and tournaments!":"आने वाले इवेंट और टूर्नामेंट के लिए हमारा डिस्कॉर्ड देखें!","Be the first! Share your feedback in our Discord.":"सबसे पहले आप बनें! हमारे डिस्कॉर्ड में अपना फीडबैक दें।",
+"BOSS RAID:":"बॉस रेड:","BOSS DEFEATED!":"बॉस हार गया!","RAID ENDED":"रेड खत्म हो गया","STARTS IN":"शुरू होने में","LIVE NOW!":"अभी लाइव!","BOUGHT:":"खरीदा:","Hearts = Life! Keep them safe!":"हार्ट = जान! इन्हें संभालकर रखो!","Copy the IP and join the server!":"IP कॉपी करो और सर्वर जॉइन करो!",
+"Tap a slot to inspect it. Crates can be previewed!":"किसी स्लॉट को टैप करके देखो। क्रेट्स का प्रीव्यू भी देख सकते हो!","Join our Discord for help!":"मदद के लिए हमारा डिस्कॉर्ड जॉइन करो!",
+"Sale on! Have a code? Enter it in the sale banner!":"सेल चालू है! कोड है? सेल बैनर में डालो!",
+"Open Minecraft <b>Java Edition</b>.":"<b>Java Edition</b> में Minecraft खोलें।","Go to <b>Multiplayer</b> &gt; <b>Add Server</b>.":"<b>Multiplayer</b> &gt; <b>Add Server</b> पर जाएँ।",
+"Server address: <b>play.oggysmp.net</b>":"सर्वर एड्रेस: <b>play.oggysmp.net</b>","Join our <b>Discord</b> for ranks, support and updates.":"रैंक, सपोर्ट और अपडेट के लिए हमारा <b>डिस्कॉर्ड</b> जॉइन करें।"
+};
+var HR=[[/^USERNAME SAVED: (.*)$/,"यूज़रनेम सेव हुआ: $1"],[/^SOUND: ON$/,"आवाज़: चालू"],[/^SOUND: OFF$/,"आवाज़: बंद"],[/^THEME: (.*)$/,function(m){var t={"OVERWORLD":"ओवरवर्ल्ड","NETHER":"नेदर","THE END":"द एंड","WINTER":"विंटर"};return "थीम: "+(t[m[1]]||m[1])}],
+[/^HP: (.*)$/,"HP: $1"],[/^RAID ENDS IN (\d+)D (\d+)H (\d+)M (\d+)S$/,"रेड खत्म होने में $1दिन $2घं $3मि $4से"],[/^REWARD: (.*)$/,"इनाम: $1"],[/^(\d+)D (\d+)H (\d+)M (\d+)S$/,"$1दिन $2घं $3मि $4से"],[/^CART \((\d+)\)$/,"कार्ट ($1)"],[/^TOTAL: (.*)$/,"कुल: $1"],[/^ENDER DRAGON: (.*)$/,"एंडर ड्रैगन: $1"],[/^(\d+)D (\d+)H (\d+)M (\d+)S$/,"$1दिन $2घं $3मि $4से"],
+[/^(\d+) coins per ₹1$/,"₹1 में $1 कॉइन्स"],[/^CODE (.*) APPLIED: (\d+)% OFF! CHECK PRICES$/,"कोड $1 लग गया: $2% छूट! कीमतें देखें"],[/^ORDER COPIED! PASTE IT IN YOUR DISCORD TICKET$/,"ऑर्डर कॉपी हो गया! इसे डिस्कॉर्ड टिकट में पेस्ट करें"]];
+function T(en){if(LANG!=="hi")return en;if(HI[en]!=null)return HI[en];for(var k in HI){if(k.length>20&&en.indexOf(k)===0)return HI[k]+en.slice(k.length)}return en}
+function trs(t){if(HI[t]!=null)return HI[t];for(var i=0;i<HR.length;i++){var m=t.match(HR[i][0]);if(m)return typeof HR[i][1]==="function"?HR[i][1](m):t.replace(HR[i][0],HR[i][1])}return null}
+var NO=new WeakMap(),LOBS;
+function trNode(n){var rec=NO.get(n),v=n.nodeValue,en=(rec&&v===rec.cur)?rec.en:v,out=en;
+if(LANG==="hi"){var t=en.trim();if(t){var h=trs(t);if(h!=null)out=en.replace(t,h)}}
+if(out!==v)n.nodeValue=out;NO.set(n,{en:en,cur:out})}
+function trTree(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),a=[],n;while(n=w.nextNode())a.push(n);a.forEach(trNode)}
+function lobsRun(f){LOBS.disconnect();try{f()}finally{LOBS.observe(document.body,{childList:true,subtree:true,characterData:true})}}
+LOBS=new MutationObserver(function(ms){if(LANG!=="hi")return;lobsRun(function(){ms.forEach(function(m){if(m.type==="characterData")trNode(m.target);else m.addedNodes.forEach(function(a){if(a.nodeType===3)trNode(a);else if(a.nodeType===1)trTree(a)})})})});
+function setLang(l){LANG=l;try{localStorage.setItem("oggy_lang",l)}catch(e){}
+document.body.classList.toggle("hi",l==="hi");document.documentElement.lang=l;$("lgt").textContent=l==="hi"?"ENGLISH":"हिन्दी";$("scc").placeholder=T("ENTER CODE");
+if(CUR&&!$("view").classList.contains("hide"))render(CUR);
+if(typeof bossUI==="function")bossUI();if(typeof tourRefresh==="function")tourRefresh();if(typeof uiRefresh==="function")uiRefresh();lobsRun(function(){trTree(document.body)})}
+$("lgt").onclick=function(){setLang(LANG==="hi"?"en":"hi")};
+
+/* FAQ in both languages */
+var FQE=[["How do I join the server?","In Minecraft Java Edition go to Multiplayer > Add Server and enter play.oggysmp.net."],["How do I buy?","Tap BUY on any Rank, Coins or Crate, then open a ticket on Discord. Staff will help you."],["What is Lifesteal?","Kill a player to gain a heart, die and you lose one. Exact rules are on Discord."],["Can I join from Bedrock?","Please ask on Discord for a confirmed answer."],["Where do I use the discount code?","Enter it in the sale banner on the home page and every price will update."]];
+var FQH=[["सर्वर कैसे जॉइन करूँ?","Minecraft Java Edition में Multiplayer > Add Server में play.oggysmp.net डालें।"],["कैसे खरीदूँ?","किसी भी रैंक, कॉइन्स या क्रेट के BUY बटन से डिस्कॉर्ड जाएँ और टिकट खोलें। स्टाफ आपकी मदद करेगा।"],["लाइफस्टील क्या होता है?","किसी प्लेयर को मारने पर हार्ट मिलता है, मरने पर हार्ट जाता है। सही नियम डिस्कॉर्ड में हैं।"],["क्या Bedrock से जॉइन कर सकते हैं?","पक्के जवाब के लिए डिस्कॉर्ड में पूछें।"],["डिस्काउंट कोड कहाँ लगता है?","होम पेज के सेल बैनर में कोड डालें, सारी कीमतों पर छूट दिखेगी।"]];
+function FQL(){return LANG==="hi"?FQH:FQE}
+
+/* EDIT: apne real events yahan likho.
+   Weekly:  {t:"PvP Tournament",h:"पीवीपी टूर्नामेंट",d:"Win rewards!",hd:"इनाम जीतो!",wk:6,hh:20,mm:0}   (wk: 0=Sunday ... 6=Saturday, time in IST)
+   One-time:{t:"Mega Giveaway",h:"मेगा गिवअवे",d:"...",hd:"...",at:"2026-12-25T20:00:00+05:30"} */
+var EV=[];
+/* EDIT: apne real players ke reviews yahan likho: {n:"PlayerName",p:"Lord Rank",s:5,t:"Review text",h:"Hindi text (optional)"} */
+var RV=[];
+if(/[?&]demo\b/.test(location.search)){
+EV=[{t:"PvP Tournament",h:"पीवीपी टूर्नामेंट",d:"Sample event - weekly fights for rewards.",hd:"सैंपल इवेंट - हर हफ़्ते इनाम के लिए लड़ाई।",wk:6,hh:20,mm:0},{t:"Mega Giveaway",h:"मेगा गिवअवे",d:"Sample one-time event.",hd:"सैंपल इवेंट।",at:"2026-12-25T20:00:00+05:30"}];
+RV=[{n:"SampleUser",p:"Lord Rank",s:5,t:"Sample review text.",h:"सैंपल रिव्यू।"}]}
+function nextEv(e){var now=Date.now();if(e.at)return new Date(e.at).getTime();var off=19800000,n=new Date(now+off),d=(e.wk-n.getUTCDay()+7)%7,
+t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+d,e.hh,e.mm)-off;if(t<now-3600000)t+=604800000;return t}
+function evIn(t){var d=t-Date.now();if(d<=0&&d>-3600000)return T("LIVE NOW!");if(d<=0)return"";return T("STARTS IN")+" "+(LANG==="hi"?Math.floor(d/864e5)+"दिन "+Math.floor(d/36e5)%24+"घं "+Math.floor(d/6e4)%60+"मि":Math.floor(d/864e5)+"d "+Math.floor(d/36e5)%24+"h "+Math.floor(d/6e4)%60+"m")}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+PG.events=["EVENTS",function(){if(!EV.length)return '<div class="emp">'+T("NO EVENTS SCHEDULED YET")+'<br>'+T("Check our Discord for upcoming events and tournaments!")+'<br><br><a class="mcb dcb" href="https://discord.gg/Ctq4JbSzek" target="_blank" rel="noopener" style="font-size:9px">'+T("JOIN DISCORD")+'</a></div>';
+return EV.map(function(e){var t=nextEv(e),w=new Date(t).toLocaleString(LANG==="hi"?"hi-IN":"en-IN",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+return '<div class="ev"><b>'+esc(LANG==="hi"&&e.h?e.h:e.t)+'</b><span>'+esc(LANG==="hi"&&e.hd?e.hd:e.d)+'</span><br><span>'+w+'</span><em>'+evIn(t)+'</em></div>'}).join("")}];
+PG.reviews=["REVIEWS",function(){if(!RV.length)return '<div class="emp">'+T("NO REVIEWS YET")+'<br>'+T("Be the first! Share your feedback in our Discord.")+'<br><br><a class="mcb dcb" href="https://discord.gg/Ctq4JbSzek" target="_blank" rel="noopener" style="font-size:9px">'+T("JOIN DISCORD")+'</a></div>';
+return RV.map(function(r){var s=Math.max(0,Math.min(5,r.s|0));return '<div class="rv"><b>'+esc(r.n)+'</b><i>'+"★".repeat(s)+"☆".repeat(5-s)+'</i><br><span>'+esc(LANG==="hi"&&r.h?r.h:r.t)+'</span>'+(r.p?'<small>'+T("BOUGHT:")+' '+esc(r.p)+'</small>':'')+'</div>'}).join("")}];
+setInterval(function(){if(CUR==="events"&&!$("view").classList.contains("hide"))render("events")},30000);
+
+/* ===== BOSS RAID BAR ===== */
+/* EDIT: boss raid yahan set karo. Jab bhi boss ka HP badle, "hp" ki value update karo. Band karne ke liye BOSS=null.
+   {n:"Ender Warden",h:"एंडर वॉर्डन",hp:7500,max:10000,end:"2026-12-31T23:59:00+05:30",r:"Everyone gets 1 Fresh Key",rh:"सबको 1 Fresh Key मिलेगी"} */
+var BOSS=null;
+if(/[?&]demo\b/.test(location.search))BOSS={n:"Sample Boss",h:"सैंपल बॉस",hp:7500,max:10000,end:new Date(Date.now()+3*864e5).toISOString(),r:"Sample reward text",rh:"सैंपल इनाम"};
+function bossUI(){var b=$("boss");if(!BOSS||!BOSS.max){b.classList.add("hide");return}
+var hi=LANG==="hi",hp=Math.max(0,Math.min(BOSS.max,BOSS.hp)),d=BOSS.end?new Date(BOSS.end).getTime()-Date.now():1,dead=hp<=0;
+if(d<=0&&!dead&&BOSS.end){/* raid over */}
+b.classList.remove("hide");$("bossn").textContent=T("BOSS RAID:")+" "+(hi&&BOSS.h?BOSS.h:BOSS.n);
+$("bossf").style.width=(hp/BOSS.max*100)+"%";
+$("bossh").textContent=dead?T("BOSS DEFEATED!"):"HP: "+hp.toLocaleString("en-IN")+" / "+BOSS.max.toLocaleString("en-IN")+" ("+Math.round(hp/BOSS.max*100)+"%)";
+$("bosst").textContent=dead?"":(d<=0?T("RAID ENDED"):(BOSS.end?"RAID ENDS IN "+Math.floor(d/864e5)+"D "+pd(Math.floor(d/36e5)%24)+"H "+pd(Math.floor(d/6e4)%60)+"M "+pd(Math.floor(d/1e3)%60)+"S":""));
+var rw=hi&&BOSS.rh?BOSS.rh:BOSS.r;$("bossr").textContent=rw?"REWARD: "+rw:""}
+bossUI();setInterval(bossUI,1000);
+
+/* ===== VILLAGER TOUR ===== */
+Object.assign(HI,{
+"VILLAGER TOUR":"विलेजर टूर","VILLAGER GUIDE":"विलेजर गाइड","NEXT":"आगे","SKIP":"छोड़ो","DONE":"पूरा हुआ",
+"Hey traveler! I'm the Villager. Let me show you around the store!":"नमस्ते यात्री! मैं विलेजर हूँ। चलो, मैं तुम्हें स्टोर दिखाता हूँ!",
+"Tap here to copy the server IP, then paste it in Minecraft Java Edition.":"यहाँ टैप करके सर्वर IP कॉपी करो, फिर Minecraft Java Edition में पेस्ट करो।",
+"This is your Heart Wallet. Hearts are just for fun and have no real-money value.":"ये तुम्हारा हार्ट वॉलेट है। हार्ट सिर्फ मज़े के लिए हैं, इनकी कोई असली कीमत नहीं।",
+"Sales and discount codes show up here. Enter a code to cut the prices!":"सेल और डिस्काउंट कोड यहाँ दिखते हैं। कोड डालो और कीमतें घटाओ!",
+"Ranks: pick one to see its price, then buy it.":"रैंक: एक चुनो, उसकी कीमत देखो और खरीदो।",
+"Crates: pick a key and preview the rewards inside.":"क्रेट्स: एक की चुनो और अंदर के इनाम का प्रीव्यू देखो।",
+"Coins: bigger packs give you more coins per rupee.":"कॉइन्स: बड़े पैक में हर रुपये पर ज़्यादा कॉइन्स मिलते हैं।",
+"Events: see upcoming events with live countdowns.":"इवेंट्स: आने वाले इवेंट लाइव काउंटडाउन के साथ देखो।",
+"Reviews: see what other players say.":"रिव्यू: देखो बाकी खिलाड़ी क्या कहते हैं।",
+"Open the menu for sound, theme and more. The top button switches Hindi/English.":"आवाज़, थीम और बहुत कुछ के लिए मेनू खोलो। ऊपर वाला बटन हिंदी/English बदलता है।",
+"Need help or want to buy? Join our Discord and open a ticket!":"मदद चाहिए या खरीदना है? हमारे डिस्कॉर्ड में जुड़ो और टिकट खोलो!",
+"That's it! Tap the menu anytime to replay this tour.":"बस इतना ही! यह टूर दोबारा देखना हो तो मेनू खोलो।",
+});
+/* tour */
+var TS=[[null,"Hey traveler! I'm the Villager. Let me show you around the store!"],["#ip","Tap here to copy the server IP, then paste it in Minecraft Java Edition."],["#wal","This is your Heart Wallet. Hearts are just for fun and have no real-money value."],
+["#sale","Sales and discount codes show up here. Enter a code to cut the prices!",function(){return live()}],["#home .tile[data-go=ranks]","Ranks: pick one to see its price, then buy it."],["#home .tile[data-go=crates]","Crates: pick a key and preview the rewards inside."],
+["#home .tile[data-go=coins]","Coins: bigger packs give you more coins per rupee."],["#home .tile[data-go=events]","Events: see upcoming events with live countdowns."],["#home .tile[data-go=reviews]","Reviews: see what other players say."],
+["#bg","Open the menu for sound, theme and more. The top button switches Hindi/English."],["footer .dcb","Need help or want to buy? Join our Discord and open a ticket!"],[null,"That's it! Tap the menu anytime to replay this tour."]];
+var TL=[],TI=0,TON=false;
+function tourClr(){document.querySelectorAll(".tg").forEach(function(e){e.classList.remove("tg")})}
+function tourShow(){tourClr();var s=TL[TI];$("tx").textContent=T(s[1]);$("tc").textContent=(TI+1)+"/"+TL.length;$("tnx").textContent=T(TI===TL.length-1?"DONE":"NEXT");$("tsk").classList.toggle("hide",TI===TL.length-1);
+var e=s[0]&&document.querySelector(s[0]);if(e){e.classList.add("tg");window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+window.scrollY-110),behavior:"smooth"})}else window.scrollTo({top:0,behavior:"smooth"})}
+function tourRefresh(){if(TON)tourShow()}
+function tourEnd(){TON=false;tourClr();$("tour").classList.add("hide");document.body.classList.remove("touring");unlock("tour","Guided Tour Done","heart","#ff3b4f")}
+$("tourb").onclick=function(){mo(0);go("home");TL=TS.filter(function(x){return !x[2]||x[2]()});TI=0;TON=true;document.body.classList.add("touring");$("tour").classList.remove("hide");tourShow()};
+$("tnx").onclick=function(){if(TI>=TL.length-1){tourEnd();return}TI++;tourShow()};
+$("tsk").onclick=tourEnd;
+
+/* ===== FESTIVE THEME, PET, RADIO, TIP, SALE REMINDER ===== */
+Object.assign(HI,{
+"REMIND ME":"याद दिलाओ","ADD TO CALENDAR":"कैलेंडर में जोड़ें","NOTIFICATIONS BLOCKED":"नोटिफिकेशन बंद हैं","NOTIFICATIONS NOT SUPPORTED":"इस ब्राउज़र में नोटिफिकेशन नहीं चलते",
+"REMINDER ON! WORKS WHILE THIS PAGE IS OPEN. USE CALENDAR FOR A SURE ALERT.":"रिमाइंडर चालू! ये तभी चलेगा जब ये पेज खुला हो। पक्के अलर्ट के लिए कैलेंडर चुनें।","CALENDAR FILE SAVED! OPEN IT TO ADD THE REMINDER.":"कैलेंडर फाइल सेव हो गई! रिमाइंडर जोड़ने के लिए उसे खोलें।",
+"TIP OF THE DAY":"आज की टिप","SSSS!":"ससस!","HAVE A CODE? ENTER IT FOR A DISCOUNT":"कोड है? डिस्काउंट के लिए डालें",
+"Tap the Villager in the corner for quick tips.":"कोने में बैठे विलेजर को टैप करो, झटपट टिप्स मिलेंगी।","Open the menu and tap VILLAGER TOUR for a quick walkthrough.":"मेनू खोलो और विलेजर टूर दबाओ, पूरी साइट घूम लोगे।",
+"Tap the server card to copy the IP in one tap.":"सर्वर कार्ड पर एक टैप से IP कॉपी हो जाता है।","Preview crate rewards before you buy.":"खरीदने से पहले क्रेट के इनाम का प्रीव्यू देख लो।",
+"Visit daily and your Heart Wallet gets +1 heart. Hearts are just for fun.":"रोज़ आओ और हार्ट वॉलेट में +1 हार्ट पाओ। हार्ट सिर्फ मज़े के लिए हैं।","When a sale is live, enter a code in the sale banner to cut every price.":"जब सेल चालू हो, सेल बैनर में कोड डालो और हर कीमत घटाओ।",
+"Switch between Hindi and English with the button at the top.":"ऊपर वाले बटन से हिंदी और English बदलो।","Add items to your cart, then check out on Discord in one tap.":"आइटम कार्ट में डालो, फिर एक टैप में डिस्कॉर्ड पर चेकआउट करो।",
+"Try the Pet and Radio buttons in the menu.":"मेनू में पेट और रेडियो बटन आज़माओ।","Pick a theme (Overworld, Nether, End or Winter) from the menu.":"मेनू से थीम चुनो (ओवरवर्ल्ड, नेदर, एंड या विंटर)।",
+"MERRY CHRISTMAS FROM OGGYSMP!":"OggySMP की तरफ से क्रिसमस की शुभकामनाएँ!","HAPPY DIWALI FROM OGGYSMP!":"OggySMP की तरफ से दीवाली की शुभकामनाएँ!","HAPPY HOLI FROM OGGYSMP!":"OggySMP की तरफ से होली की शुभकामनाएँ!"
+});
+HR.push([/^(PET|RADIO|FESTIVE): (ON|OFF)$/,function(m){return {PET:"पेट",RADIO:"रेडियो",FESTIVE:"त्योहार"}[m[1]]+": "+(m[2]==="ON"?"चालू":"बंद")}]);
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* --- festive season --- */
+/* EDIT: Diwali / Holi ki dates har saal yahan add karo (YYYY-MM-DD). Christmas har saal 18-31 Dec tak apne aap chalta hai. */
+var DIWALI={2027:"2027-10-29",2028:"2028-10-17"},HOLI={2027:"2027-03-22",2028:"2028-03-11"};
+var FEST={xmas:{t:"MERRY CHRISTMAS FROM OGGYSMP!",c:["#ff3b4f","#4ade80","#ffd24a","#38bdf8"]},diwali:{t:"HAPPY DIWALI FROM OGGYSMP!",c:["#ffb703","#ff7a1a","#ffe08a","#f43f5e"]},holi:{t:"HAPPY HOLI FROM OGGYSMP!",c:["#ff3b9a","#38bdf8","#ffe45c","#4ade80","#a855f7"]}};
+function seasonNow(){var q=(location.search.match(/[?&]season=(\w+)/)||[])[1];if(q&&FEST[q])return q;var n=new Date(),mo=n.getMonth()+1,d=n.getDate();if(mo===12&&d>=18)return"xmas";
+function near(o){for(var y in o){var df=(Date.now()-new Date(o[y]+"T00:00:00").getTime())/864e5;if(df>=-4&&df<=2)return true}return false}
+return near(DIWALI)?"diwali":near(HOLI)?"holi":null}
+var SEA=seasonNow(),FON=lsGet("oggy_fest")!=="0",FP=[],FR=0;
+function festInit(){var fc=$("fcv"),fx=fc.getContext("2d"),on=SEA&&FON;$("fest").classList.toggle("hide",!on);$("lights").classList.toggle("hide",!on);
+if(!on){cancelAnimationFrame(FR);FR=0;fx.clearRect(0,0,fc.width,fc.height);return}
+var F=FEST[SEA];$("fest").textContent=T(F.t);$("fest").style.setProperty("--fc",F.c[0]);
+$("lights").innerHTML=Array(14).join("x").split("x").map(function(_,i){return '<i style="background:'+F.c[i%F.c.length]+'"></i>'}).join("");
+fc.width=innerWidth;fc.height=innerHeight;FP=[];for(var i=0;i<46;i++)FP.push({x:Math.random()*fc.width,y:Math.random()*fc.height,p:Math.random()*6.28,v:.4+Math.random()*.9,s:3+Math.floor(Math.random()*3),c:F.c[Math.floor(Math.random()*F.c.length)]});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||FR)return;
+(function lp(){var W=fc.width,H=fc.height;fx.clearRect(0,0,W,H);for(var i=0;i<FP.length;i++){var q=FP[i];q.p+=.03;
+if(SEA==="xmas"){q.y+=q.v+.3;q.x+=Math.sin(q.p)*.6;fx.fillStyle=i%5?"rgba(255,255,255,.85)":q.c}
+else if(SEA==="diwali"){q.y-=q.v*.7;q.x+=Math.sin(q.p)*.5;fx.fillStyle=q.c;fx.globalAlpha=.4+.6*Math.abs(Math.sin(q.p*1.6))}
+else{q.y+=Math.sin(q.p*.7)*.5;q.x+=Math.cos(q.p*.6)*.6;fx.fillStyle=q.c;fx.globalAlpha=.8}
+if(q.y<-8)q.y=H+8;if(q.y>H+8)q.y=-8;if(q.x<-8)q.x=W+8;if(q.x>W+8)q.x=-8;fx.fillRect(Math.round(q.x),Math.round(q.y),q.s,q.s);fx.globalAlpha=1}FR=requestAnimationFrame(lp)})()}
+function festBtn(){$("festb").textContent="FESTIVE: "+(FON?"ON":"OFF");$("festb").classList.toggle("hide",!SEA)}
+$("festb").onclick=function(){FON=!FON;lsSet("oggy_fest",FON?"1":"0");festBtn();festInit()};
+festBtn();festInit();addEventListener("resize",function(){if(SEA&&FON)festInit()});
+
+/* --- tip of the day --- */
+/* EDIT: apni tips yahan likho */
+var TIPS=["Tap the Villager in the corner for quick tips.","Open the menu and tap VILLAGER TOUR for a quick walkthrough.","Tap the server card to copy the IP in one tap.","Preview crate rewards before you buy.","Visit daily and your Heart Wallet gets +1 heart. Hearts are just for fun.","When a sale is live, enter a code in the sale banner to cut every price.","Switch between Hindi and English with the button at the top.","Add items to your cart, then check out on Discord in one tap.","Try the Pet and Radio buttons in the menu.","Pick a theme (Overworld, Nether, End or Winter) from the menu."];
+var TDAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function tipUI(){var h=lsGet("oggy_tipx")===String(TDAY);$("dtip").classList.toggle("hide",h);$("dtl").textContent=T("TIP OF THE DAY");$("dtx").textContent=T(TIPS[TDAY%TIPS.length])}
+$("dtc").onclick=function(){lsSet("oggy_tipx",String(TDAY));tipUI()};
+function uiRefresh(){festInit();tipUI()}
+tipUI();
+
+/* --- pixel pet --- */
+var PETON=lsGet("oggy_pet")!=="0",P={x:30,tx:30,idle:1,dir:1,last:0,raf:0,n:0},pet=$("pet");
+$("pi").innerHTML=art("creeper");
+function petLoop(ts){if(!PETON||document.hidden){P.raf=0;return}var dt=Math.min(.05,(ts-(P.last||ts))/1000);P.last=ts;
+if(P.idle>0){P.idle-=dt;pet.classList.remove("w")}else{var dx=P.tx-P.x;if(Math.abs(dx)<2){P.idle=1+Math.random()*3;P.tx=10+Math.random()*Math.max(20,innerWidth-54)}else{P.dir=dx>0?1:-1;P.x+=P.dir*45*dt;pet.classList.add("w")}}
+pet.style.transform="translateX("+Math.round(P.x)+"px)";$("pi").style.transform="scaleX("+P.dir+")";P.raf=requestAnimationFrame(petLoop)}
+function petSet(on){PETON=on;lsSet("oggy_pet",on?"1":"0");pet.classList.toggle("hide",!on);$("petb").textContent="PET: "+(on?"ON":"OFF");if(on&&!P.raf){P.last=0;P.raf=requestAnimationFrame(petLoop)}}
+document.addEventListener("visibilitychange",function(){if(PETON&&!document.hidden&&!P.raf){P.last=0;P.raf=requestAnimationFrame(petLoop)}});
+$("petb").onclick=function(){petSet(!PETON)};
+pet.onclick=function(){P.n++;pet.classList.remove("j");void pet.offsetWidth;pet.classList.add("j");$("ps").textContent=T(PETS[TH]||"SSSS!");setTimeout(function(){$("ps").textContent=""},1200);
+if(!MUTE){try{thud(0,.3);tn("sawtooth",1200,300,0,.35,.03)}catch(e){}}var r=pet.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,"#55ff55");if(P.n>=5)unlock("pet","Aw Man!","creeper","#55ff55")};
+petSet(PETON);
+
+/* --- server radio (generated chiptune) --- */
+var RAD={on:false,id:0,step:0,t:0},SC=[261.63,311.13,349.23,392,466.16,523.25,622.25,698.46],BS=[65.41,51.91,58.27,49],MI=2;
+function rn(f,t,d,ty,v){var c=ac(),o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)}
+function radSched(){var c=ac(),sd=.3;if(RAD.t<c.currentTime)RAD.t=c.currentTime+.05;while(RAD.t<c.currentTime+.5){var st=RAD.step%32;
+if(st%8===0)rn(BS[Math.floor(st/8)%4],RAD.t,sd*7.5,"triangle",.09);
+if(Math.random()<.78){MI=Math.max(0,Math.min(SC.length-1,MI+Math.floor(Math.random()*5)-2));rn(SC[MI],RAD.t,sd*1.6,"triangle",.05)}
+RAD.t+=sd;RAD.step++}}
+function radSet(on){RAD.on=on;$("radb").textContent="RADIO: "+(on?"ON":"OFF");clearInterval(RAD.id);RAD.id=0;if(on){if(MUTE){MUTE=false;lsSet("oggy_mute","0");sm()}try{RAD.t=0;radSched();RAD.id=setInterval(radSched,150);unlock("radio","Now Playing","coin","#ffd24a")}catch(e){}}}
+$("radb").onclick=function(){radSet(!RAD.on)};
+$("mt").addEventListener("click",function(){if(MUTE&&RAD.on)radSet(false)});
+document.addEventListener("visibilitychange",function(){if(RAD.on){clearInterval(RAD.id);RAD.id=0;if(!document.hidden){RAD.t=0;RAD.id=setInterval(radSched,150)}}});
+
+/* --- sale reminder --- */
+function rmsg(t){$("rmm").textContent=t}
+function remChk(){var left=SALE_END-Date.now();if(lsGet("oggy_rem")!=="1"||left<=0||left>36e5||lsGet("oggy_remf")===String(+SALE_END))return;
+lsSet("oggy_remf",String(+SALE_END));var tx=SALE_NAME+" ends in less than 1 hour!";try{new Notification("OggySMP Store",{body:tx})}catch(e){$("vb").textContent=tx;$("vb").classList.add("on");setTimeout(function(){$("vb").classList.remove("on")},8000)}}
+$("rmb").onclick=function(){if(!("Notification" in window)){rmsg(T("NOTIFICATIONS NOT SUPPORTED"));return}
+Notification.requestPermission().then(function(p){if(p==="granted"){lsSet("oggy_rem","1");rmsg(T("REMINDER ON! WORKS WHILE THIS PAGE IS OPEN. USE CALENDAR FOR A SURE ALERT."));remChk()}else rmsg(T("NOTIFICATIONS BLOCKED"))}).catch(function(){rmsg(T("NOTIFICATIONS BLOCKED"))})};
+function icd(d){return d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z"}
+$("rcb").onclick=function(){var e=new Date(+SALE_END),b=new Date(+SALE_END-36e5),tx=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OggySMP//Sale Reminder//EN","BEGIN:VEVENT","UID:oggysmp-sale-"+(+SALE_END)+"@oggysmp","DTSTAMP:"+icd(new Date()),"DTSTART:"+icd(b),"DTEND:"+icd(e),
+"SUMMARY:"+SALE_NAME+" ends in 1 hour - OggySMP Store","DESCRIPTION:Last chance to grab the sale on the OggySMP Store.","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Sale ending soon","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([tx],{type:"text/calendar"}));a.download="oggysmp-sale-reminder.ics";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);rmsg(T("CALENDAR FILE SAVED! OPEN IT TO ADD THE REMINDER."))};
+
+/* ===== USERNAME (optional) + BUY -> ticket ===== */
+/* EDIT: L (upar) = tumhare Discord TICKET channel ka link. BUY dabate hi yahi khulta hai.
+   EDIT: WEBHOOK = staff channel ka Discord webhook URL. Khaali chhodoge to sirf order copy hoga + ticket khulega. */
+var WEBHOOK="",LASTN=0;
+function notify(text){if(!WEBHOOK||Date.now()-LASTN<8000)return;LASTN=Date.now();
+try{fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:"OggySMP Store",content:text.slice(0,1800),allowed_mentions:{parse:[]}})}).catch(function(){})}catch(e){}}
+function unMsg(){return PL?'USERNAME SAVED: <em>'+esc(PL)+'</em>':"ENTER YOUR MINECRAFT USERNAME (OPTIONAL)"}
+function userBar(){return '<div class="unb"><div class="cin"><input class="unin" maxlength="16" placeholder="'+T("MINECRAFT USERNAME")+'" value="'+esc(PL)+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="mcb g unsv" type="button">SAVE</button></div><small class="unm">'+unMsg()+'</small></div>'}
+function saveUser(v){v=(v||"").trim();
+if(!v){PL="";lsSet("oggy_pl","");document.querySelectorAll(".unm").forEach(function(m){m.innerHTML=unMsg()});return true}
+if(!/^\w{3,16}$/.test(v)){document.querySelectorAll(".unm").forEach(function(m){m.textContent="INVALID USERNAME. USE 3-16 LETTERS, NUMBERS OR _"});return false}
+PL=v;lsSet("oggy_pl",v);document.querySelectorAll(".unin").forEach(function(i){i.value=v});document.querySelectorAll(".unm").forEach(function(m){m.innerHTML=unMsg()});snd();return true}
+document.addEventListener("click",function(e){var b=e.target.closest(".unsv");if(b)saveUser(b.closest(".unb").querySelector(".unin").value)});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("unin"))saveUser(e.target.value)});
+/* BUY: copy order text, tell staff, open ticket (the link itself opens the ticket) */
+document.addEventListener("click",function(e){var y=e.target.closest("[data-buy]");if(!y)return;
+var ui=document.querySelector(".unin");if(ui&&ui.value.trim()&&ui.value.trim()!==PL)saveUser(ui.value);
+var q=(y.dataset.buy||"").split(":"),t="",nl=String.fromCharCode(10);
+if(q.length===2&&D[q[0]]){var c=[q[0],+q[1]];t="OggySMP Order:"+nl+"- "+cn(c)+" (₹"+ep(D[c[0]].it[c[1]][1])+")"}
+if(PL)t+=(t?nl:"")+"Username: "+PL;if(CODE&&DISC&&live())t+=(t?nl:"")+"Code: "+CODE;
+if(t){try{navigator.clipboard.writeText(t)}catch(x){}notify("[BUY TRY]"+nl+t)}
+$("vb").textContent=T("ORDER COPIED! PASTE IT IN THE TICKET");$("vb").classList.add("on");clearTimeout(vtm);vtm=setTimeout(function(){$("vb").classList.remove("on")},6000)});
+
+/* ===== RANK PERKS + COMPARE, PAYMENT GUIDE ===== */
+/* EDIT: apne ranks ke real perks yahan likho. r = rank ka naam (same jo D.ranks mein hai), p = {perk:"value"}.
+   Value "Yes" ho to sirf perk ka naam dikhega, "-" ya khaali ho to compare mein cross dikhega.
+   {r:"Monarch",p:{"Homes":"2","Kit":"Starter","Prefix":"Yes","Fly":"-"}}  */
+var PERKS=[];
+/* EDIT: UPI ID, kitni der mein item milega, aur koi extra note. Khaali chhodoge to wo hissa nahi dikhega. */
+var PAY={upi:"",eta:"",note:""};
+var PAYSTEPS=["Pick a Rank, Crate or Coin pack and tap BUY. A Discord ticket opens.","Paste the copied order in the ticket and tell us your Minecraft username.","Staff will confirm the price. Pay the exact amount by UPI.","Send the payment screenshot in the ticket.","Staff verify it and give you your item in-game."];
+if(/[?&]demo\b/.test(location.search)){
+PERKS=[{r:"Monarch",p:{"Homes":"2","Kit":"Starter","Prefix":"Yes","Fly":"-"}},{r:"Merchant",p:{"Homes":"3","Kit":"Merchant","Prefix":"Yes","Fly":"-"}},{r:"Lord",p:{"Homes":"5","Kit":"Lord","Prefix":"Yes","Fly":"-"}},{r:"Titan",p:{"Homes":"7","Kit":"Titan","Prefix":"Yes","Fly":"Yes"}},{r:"Patron+",p:{"Homes":"10","Kit":"Patron","Prefix":"Yes","Fly":"Yes"}},{r:"Oggy+",p:{"Homes":"15","Kit":"Oggy","Prefix":"Yes","Fly":"Yes"}}];
+PAY={upi:"sample@upi",eta:"Sample: usually within 10-30 minutes",note:"Sample note."}}
+function perkOf(name){for(var i=0;i<PERKS.length;i++)if(PERKS[i].r===name)return PERKS[i].p;return null}
+function perksFor(name){var p=perkOf(name);if(!p)return "";var h="";for(var k in p){var v=String(p[k]);if(v==="-"||v==="")continue;h+='<div class="pkc nw">'+esc(v==="Yes"?k:k+": "+v)+'</div>'}return h}
+PG.compare=["RANK COMPARE",function(){
+if(!PERKS.length)return '<div class="emp">'+T("PERKS COMING SOON")+'<br>'+T("Ask on Discord for the full list of rank perks.")+'<br><br><a class="mcb dcb" href="https://discord.gg/Ctq4JbSzek" target="_blank" rel="noopener" style="font-size:9px">'+T("JOIN DISCORD")+'</a></div>';
+var rk=D.ranks.it,rows=[];PERKS.forEach(function(r){for(var k in r.p)if(rows.indexOf(k)<0)rows.push(k)});
+var h='<button class="mcb" data-nav="ranks" type="button" style="margin-bottom:14px;font-size:9px">< RANKS</button><div class="cmp"><table><thead><tr><th>'+T("PRICE")+'</th>'+rk.map(function(x){return '<th style="color:'+x[2]+'">'+esc(x[0])+'<small>₹'+ep(x[1])+'</small></th>'}).join("")+'</tr></thead><tbody>';
+rows.forEach(function(k){h+='<tr><td>'+esc(k)+'</td>'+rk.map(function(x){var p=perkOf(x[0]),v=p&&p[k]!=null?String(p[k]):"-";return v==="-"||v===""?'<td class="no">✖</td>':v==="Yes"?'<td class="yes">✔</td>':'<td>'+esc(v)+'</td>'}).join("")+'</tr>'});
+return h+'</tbody></table></div>'}];
+PG.pay=["PAYMENT GUIDE",function(){
+var h='<div class="pay">'+PAYSTEPS.map(function(t,i){return '<div class="stp"><i>'+(i+1)+'</i><div>'+esc(T(t))+'</div></div>'}).join("");
+if(PAY.eta)h+='<div class="ev"><b>ETA</b><span>'+esc(PAY.eta)+'</span></div>';
+if(PAY.upi)h+='<div class="ev"><b>'+T("UPI ID")+'</b><span>'+esc(PAY.upi)+'</span><br><button class="mcb g" type="button" data-upi style="margin-top:10px;font-size:9px">'+T("COPY UPI")+'</button></div>';
+if(PAY.note)h+='<div class="ev"><span>'+esc(PAY.note)+'</span></div>';
+h+='<div class="hint">'+T("Only pay after staff confirm your order in the ticket.")+'</div>';
+return h+'</div>'}];
+document.addEventListener("click",function(e){var n=e.target.closest("[data-nav]");if(n){$("ca").classList.remove("on");go(n.dataset.nav);return}
+var u=e.target.closest("[data-upi]");if(u){try{navigator.clipboard.writeText(PAY.upi)}catch(x){}u.textContent=T("COPIED!");setTimeout(function(){u.textContent=T("COPY UPI")},1500)}});
+
+/* ===== THEME IDENTITY: alag zameen, pet, aasmaan ke jeev, rang ===== */
+var PETS={over:"SSSS!",nether:"BLUB!",end:"VWOOP!",snow:"BRRR!"},PETA={over:"creeper",nether:"magma",end:"ender",snow:"snowman"},
+THMSG={over:"Overworld! Watch out for creepers!",nether:"Welcome to the Nether! Beware of ghasts!",end:"The End... Don't look at the Endermen!",snow:"Winter is here! Stay warm!"},CT=0,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function thClear(){document.querySelectorAll(".crt,.eye").forEach(function(e){e.remove()})}
+function crt(kind){if(RM||document.hidden)return;var e=document.createElement("div");
+if(kind==="eye"){e.className="eye";e.style.left=(20+Math.random()*(innerWidth-60))+"px";e.style.top=(60+Math.random()*(innerHeight*.6))+"px";document.body.appendChild(e);setTimeout(function(){e.remove()},2800);return}
+e.className="crt";e.style.top=(40+Math.random()*innerHeight*.35)+"px";e.style.setProperty("--c","#a855f7");
+if(kind==="dragon"){e.style.width="72px";e.style.animationDuration="22s"}
+e.innerHTML=art(kind);document.body.appendChild(e);setTimeout(function(){e.remove()},27000)}
+function thApply(){THS.forEach(function(t){document.body.classList.remove("th-"+t[0])});document.body.classList.add("th-"+TH);
+$("pi").innerHTML=art(PETA[TH]||"creeper");thClear();CT=0;
+if(TH==="nether")setTimeout(function(){crt("ghast")},1500);if(TH==="end"){setTimeout(function(){crt("dragon")},1500);setTimeout(function(){crt("eye")},900)}}
+setInterval(function(){CT++;if(TH==="nether"&&CT%26===0)crt("ghast");if(TH==="end"){if(CT%30===0)crt("dragon");if(CT%6===0)crt("eye")}},1000);
+var _setTh=setTh;setTh=function(t){_setTh(t);thApply();var b=$("vb");b.textContent=T(THMSG[t]);b.classList.add("on");clearTimeout(vtm);vtm=setTimeout(function(){b.classList.remove("on")},6000)};
+thApply();
+remChk();setInterval(remChk,30000);
+if(LANG==="hi")setLang("hi");
+</script>
+</body>
+</html>
